@@ -13,6 +13,8 @@ const path = Astro.url.pathname;
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{full}</title>
   <meta name="description" content={description}>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="theme-color" content="#1b1411">
   <link rel="canonical" href={canonical}>
   <meta property="og:title" content={full}>
   <meta property="og:description" content={description}>
@@ -35,9 +37,10 @@ const path = Astro.url.pathname;
   <main class={home ? '' : 'inner'}><slot /></main>
   <footer>
     <div class="mem">לעילוי נשמת הוריי היקרים</div>
+    <div class="names"><span>ארגנטי חיים · 1948 – 2024</span><span>ארגנטי לורט · 1949 – 2023</span></div>
     <nav>
       {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
-      <a href="/today/">היום ביהדות</a><a href="/rules/">כללי הבית</a><a href="/contact/">יצירת קשר</a>
+      <a href="/contact/">יצירת קשר</a>
     </nav>
     <div>ים לחיים · בית ליהדות ישראלית מחברת, ללא פוליטיקה</div>
   </footer>

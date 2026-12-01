@@ -3,6 +3,9 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import { allPosts, img, LIBRARY_URL, YOUTUBE_URL } from '../lib/site.js';
 const latest = allPosts.slice(0, 4);
+import gallery from '../data/gallery.json';
+const enc = (p) => '/images/' + p.split('/').map(encodeURIComponent).join('/');
+const strip = gallery.filter((_, i) => i % 11 === 0).slice(0, 12);
 ---
 <Base home={true}>
   <Hero />
@@ -18,6 +21,20 @@ const latest = allPosts.slice(0, 4);
         <a class="card spot rv" href="/community/"><span class="n">3</span><h3>קהילה</h3><p>עלון שבועי, מפגשים ושולחן משותף. מקום שבו כולם מכבדים את כולם.</p><span class="more">להצטרף ←</span></a>
       </div>
     </div>
+  </section>
+
+  <section class="s dark story-teaser" id="story">
+    <div class="wrap narrow">
+      <div class="kicker rv">הסיפור</div>
+      <p class="q rv">"איך זה שיש לנו כל כך הרבה ידע יהודי מטורף, אבל הכל מפוזר פה ושם כמו קונפטי?"</p>
+      <p class="sub rv" style="max-width:none">באוקטובר 2024, באותה שנה שבה נפטרו שני הוריי, ישבתי מול המחשב וידעתי שאני רוצה לבנות גשר בין כל חלקי החברה הישראלית. כך נולד "ים לחיים".</p>
+      <p style="margin-top:26px" class="rv"><a class="btn" href="/about/">לסיפור המלא</a></p>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="קיר החיים">
+    <div class="strip-track">{[...strip, ...strip].map(([c, p]) => <img src={enc(p)} alt="" loading="lazy" />)}</div>
+    <a class="strip-cta" href="/wall/">לקיר החיים ←</a>
   </section>
 
   <section class="s dark" id="eliyahu">

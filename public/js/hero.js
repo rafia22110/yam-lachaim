@@ -22,7 +22,7 @@ const STORY = [
   ['והחיים — זה בדיוק מה שאנחנו רוצים, לא?']
 ];
 /* חלוקת ציר הזמן (0–1 לאורך הגלילה) */
-const T = {storyA:.03, storyB:.72, gateIn:.725, open0:.80, open1:.885, enter0:.885, enter1:1};
+const T = {storyA:.03, storyB:.80, gateIn:.05, cruise1:.88, open0:.66, open1:.78, enter0:.88, enter1:1};
 
 /* ===== כתוביות ===== */
 const capsEl=document.getElementById('caps');
@@ -86,6 +86,7 @@ let eraIdx=-1;
 
 /* ===== הקלנועית התלת־ממדית (Three.js) — מרחפת מעל הגלריה, רק בהירו ===== */
 const S3={x:0,y:0,h:285,tx:0,ty:1,vis:true};   /* x,y = נקודת המגע עם הקרקע; tx,ty = כיוון הנסיעה על המסך */
+const gateTitle=document.querySelector('.gate-title'),cloud=$('cloud'),cloudPhoto=$('cloudPhoto'),guidePath=$('guidePath');
 const TILT=.5;                                  /* זווית המצלמה: הקרקע (הגלריה) נראית מלמעלה */
 const scoot=(function(){
   const T3=window.THREE; if(!T3) return null;
@@ -291,12 +292,13 @@ const scoot=(function(){
     pivot.scale.setScalar(sc);
     pivot.position.set(sm.x,0,-(H-sm.y)/sinA);
     pivot.rotation.y=sm.yaw;
+    renderer.domElement.style.opacity=S3.alpha===undefined?1:S3.alpha;
     renderer.render(scene,cam);
     if(shadow){
       const w=sm.h*.95;
       shadow.style.width=w+'px'; shadow.style.height=(w*.34)+'px';
       shadow.style.transform=`translate3d(${sm.x-w/2}px,${sm.y-w*.17}px,0) rotate(${Math.atan2(S3.ty,S3.tx)*0+0}rad)`;
-      shadow.style.opacity=.7;
+      shadow.style.opacity=.7*(S3.alpha===undefined?1:S3.alpha);
     }
   }
   return {frame,size,canvas:renderer.domElement};
@@ -308,7 +310,7 @@ function render(forceP){
   const p=forceP!==undefined?forceP:clamp(-hero.getBoundingClientRect().top/total,0,1);
 
   /* קיר התמונות: הגלילה היא הזמן */
-  const wp=clamp(p/T.open1,0,1);
+  const wp=clamp(p/T.enter0,0,1);
   wall.style.transform=`translate3d(0,${-wp*Math.max(0,wallH-H*1.1)}px,0)`;
   wallScale.style.transform=`scale(${1+smooth(T.open0,1,p)*.3})`;
 
@@ -317,31 +319,37 @@ function render(forceP){
   if(idx!==eraIdx){eraIdx=idx;era.textContent=ERAS[idx]}
   era.style.opacity=smooth(.015,.05,p)*(1-smooth(T.storyB-.02,T.storyB+.01,p));
 
-  /* הקלנועית נוסעת על ספירלת הזהב (על הגלריה, לא מרחפת); פונה לכיוון הנסיעה והגלגלים מסתובבים */
-  const h0=mobile?190:285, h1=mobile?72:108;
-  const m=mobile?14:22;
-  const Tx=W-m-h1*.6, Ty=m+h1*.52;
-  const Cx=W/2, Cy=H/2-(mobile?30:10);
-  const dx=Cx-Tx, dy=Cy-Ty, R0=Math.hypot(dx,dy), th0=Math.atan2(dy,dx);
-  const turns=1.1;
+  /* גיאומטריה: השער יושב ב"עין" של ספירלת הזהב, למעלה במרכז; מעליו ענן שנושא את תמונת ההורים */
+  const aw=Math.min(mobile?170:210,W*.46), ah=Math.min(mobile?250:300,H*.36);
+  const cw=Math.min(mobile?330:440,W*.9), chh=cw*.617;
+  const stackH=chh*.78+ah, top0=Math.max(mobile?100:70,(H-stackH)/2-H*.07);
+  const cloudY=top0+chh/2, Gx=W/2, Gy=top0+chh*.78+ah/2;
+  const Ex=Gx, Ey=Gy+ah*.3;                         /* סף השער */
+
+  /* שיוט חלק על ספירלת זהב לוגריתמית (גדילה פי φ בכל רבע סיבוב) אל סף השער */
+  const h0=mobile?190:285, h1=ah*.34;
+  const r0=Math.min(W,H)*(mobile?.5:.44), th0=Math.PI*.75, turns=1.5;
   const pathAt=(t)=>{
-    t=clamp(t,0,1); const e=ease(t), hh=lerp(h0,h1,e), hw=hh*.5;
-    const R=R0*Math.pow(PHI,-4*turns*e)*(1-smooth(.8,1,t)), th=th0-turns*2*Math.PI*e;
-    let x=Tx+R*Math.cos(th), y=Ty+R*Math.sin(th);
+    t=clamp(t,0,1); const e=lerp(t,ease(t),.3), hh=lerp(h0,h1,e), hw=hh*.5;
+    const R=r0*Math.pow(PHI,-4*turns*e), th=th0+turns*2*Math.PI*e;
+    let x=Ex+R*Math.cos(th), y=Ey+R*Math.sin(th);
     x=clamp(x,hw+8,W-hw-8); y=clamp(y,hh/2+8,H-hh/2-8);
-    if(t>=1){x=Tx;y=Ty}
     return {x,y,hh};
   };
-  const tp=clamp(p/T.open0,0,1);
+  const tp=clamp(p/T.cruise1,0,1);
   const P0=pathAt(tp), dT=.004;
   const Pa=pathAt(Math.min(1,tp+dT)), Pb=pathAt(Math.max(0,Math.min(tp,1-dT)-dT));
   let tx=Pa.x-Pb.x, ty=Pa.y-Pb.y; const tl=Math.hypot(tx,ty)||1; tx/=tl; ty/=tl;
   S3.x=P0.x; S3.y=P0.y+P0.hh*.3; S3.h=P0.hh; S3.tx=tx; S3.ty=ty;
+  S3.alpha=1-smooth(.9,1,tp);
   const hr=hero.getBoundingClientRect(); S3.vis=hr.bottom>0&&hr.top<H;
-  /* שביל הנסיעה: עקבות מנוקדים על הקרקע לאורך הדרך שהקלנועית כבר עברה */
-  { let d=''; const N=Math.max(2,Math.ceil(tp*140));
+  /* מדריך הספירלה (קו מנוקד עדין) ועקבות הדרך שכבר נסעה */
+  { const fade=smooth(T.gateIn,T.gateIn+.06,p)*(1-smooth(T.open1,T.enter0,p));
+    let g=''; for(let i=0;i<=160;i++){const pt=pathAt(i/160); g+=(i?'L':'M')+pt.x.toFixed(1)+' '+(pt.y+pt.hh*.3).toFixed(1)}
+    guidePath.setAttribute('d',g); trailSvg.style.opacity=fade;
+    let d=''; const N=Math.max(2,Math.ceil(tp*140));
     for(let i=0;i<=N;i++){const pt=pathAt(tp*i/N); d+=(i?'L':'M')+pt.x.toFixed(1)+' '+(pt.y+pt.hh*.3).toFixed(1)}
-    trailPath.setAttribute('d',tp>.002?d:''); trailSvg.style.opacity=1-smooth(T.storyB,T.gateIn+.01,p); }
+    trailPath.setAttribute('d',tp>.002?d:''); }
 
   /* כתוביות */
   const f=.012;
@@ -349,27 +357,39 @@ function render(forceP){
     const k=smooth(c.a,c.a+f,p)*(1-smooth(c.b-f,c.b,p));
     c.el.style.opacity=k; c.el.style.transform=`translateY(${(1-k)*18}px)`;
   });
-  capsEl.style.opacity=1-smooth(T.storyB,T.gateIn+.01,p);
+  capsEl.style.opacity=1-smooth(T.storyB-.01,T.storyB+.03,p);
   hint.style.opacity=1-smooth(.005,.03,p);
-  brand.style.opacity=1-smooth(T.storyB,T.open0,p);
+  brand.style.opacity=1-smooth(T.storyB-.02,T.storyB+.04,p);
 
-  /* השער: נראה, הדלתות נפתחות, נכנסים פנימה */
-  const aw=Math.min(300,W*.62), ah=Math.min(460,H*.64);
+  /* השער: מופיע בקצה הספירלה; כשנשארו ~25% מהשיוט הוא נפתח והתמונה מתפוגגת; ואז נכנסים */
   const q=ease(clamp((p-T.enter0)/(T.enter1-T.enter0),0,1));
   const dop=ease(clamp((p-T.open0)/(T.open1-T.open0),0,1));
+  const cx=lerp(Gx,W/2,q), cy=lerp(Gy,H/2,q);
   gate.style.width=aw+'px'; gate.style.height=ah+'px';
+  gate.style.left=cx+'px'; gate.style.top=cy+'px';
   const S=Math.max(W/aw,H/ah)*1.6, sc=lerp(1,S,q*q);
   gate.style.transform=`translate(-50%,-50%) scale(${sc})`;
-  gate.style.opacity=smooth(T.gateIn,T.gateIn+.04,p)*(1-smooth(.2,.7,q));
+  gate.style.opacity=smooth(T.gateIn,T.gateIn+.06,p)*(1-smooth(.2,.7,q));
   dl.style.transform=`rotateY(${dop*84}deg)`;
   dr.style.transform=`rotateY(${-dop*84}deg)`;
+  glow.style.transform=`translate(${cx-W/2}px,${cy-H/2}px)`;
   glow.style.opacity=smooth(T.open0-.03,T.open1,p)*(1-smooth(.3,.9,q));
 
-  /* חשיפת האתר מתוך הקשת */
-  /* הקשת של החשיפה גדלה יחד עם השער (אינסטים שליליים = חורגים מהמסך), כך שנכנסים דרכה */
-  const ix=(W-aw*sc)/2/W*100, iy=(H-ah*sc)/2/H*100, rad=aw*sc/2;
-  reveal.style.clipPath=`inset(${iy}% ${ix}% ${iy}% ${ix}% round ${rad}px ${rad}px 0 0)`;
-  reveal.style.opacity=smooth(T.gateIn+.035,T.gateIn+.06,p);
+  gateTitle.style.opacity=smooth(T.storyB-.02,T.storyB+.03,p);
+
+  /* הענן והתמונה */
+  const ca=smooth(T.gateIn+.01,T.gateIn+.09,p), cd=smooth(T.open0,T.open0+.07,p);
+  cloud.style.width=cw+'px'; cloud.style.left=Gx+'px';
+  cloud.style.top=(cloudY+(1-ca)*34-cd*22)+'px';
+  cloud.style.opacity=ca*(1-smooth(T.open0+.03,T.open0+.1,p));
+  cloudPhoto.style.opacity=1-cd;
+  cloudPhoto.style.filter=cd>0?`blur(${(cd*16).toFixed(1)}px)`:'none';
+  cloudPhoto.style.transform=`translate(-50%,-50%) scale(${1+cd*.14})`;
+
+  /* חשיפת האתר מתוך הקשת (גדלה יחד עם השער) */
+  const il=(cx-aw*sc/2)/W*100, ir=(W-cx-aw*sc/2)/W*100, it=(cy-ah*sc/2)/H*100, ib=(H-cy-ah*sc/2)/H*100, rad=aw*sc/2;
+  reveal.style.clipPath=`inset(${it}% ${ir}% ${ib}% ${il}% round ${rad}px ${rad}px 0 0)`;
+  reveal.style.opacity=smooth(T.open0-.005,T.open0+.03,p);
   const ri=smooth(.5,.95,q);
   revealIn.style.opacity=ri; revealIn.style.transform=`translateY(${(1-ri)*26}px) scale(${lerp(.94,1,ri)})`;
   reveal.classList.toggle('on',q>.9);

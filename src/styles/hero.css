@@ -54,7 +54,7 @@
 .ring.r1{inset:-12px;border-width:2px;box-shadow:0 0 50px rgba(227,201,138,.45)}
 .ring.r2{inset:-30px;border-width:1px;opacity:.6}
 .ring.r3{inset:-54px;border-width:1px;opacity:.3}
-.gate-title{position:absolute;left:50%;top:-92px;transform:translateX(-50%);white-space:nowrap;
+.gate-title{position:absolute;left:50%;top:calc(100% + 20px);transform:translateX(-50%);white-space:nowrap;
   font-family:var(--serif);font-size:20px;letter-spacing:.3em;color:var(--gold2);text-shadow:0 2px 20px rgba(0,0,0,.8)}
 .gate-clip{position:absolute;inset:0;border-radius:999px 999px 0 0;overflow:hidden;perspective:1100px;background:#000}
 .gate-light{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 62%,#fffbe8 0%,#ffe9b3 38%,#e8c98a 72%,#c8a35b 100%)}
@@ -89,8 +89,16 @@
 
 @media (max-width:860px){
   .col{gap:3px}.wall{gap:3px}
-  .gate-title{font-size:15px;top:-80px}
+  .gate-title{font-size:15px}
   .reveal{padding-top:110px}
   .era{top:64px;font-size:11px}
 }
 @media (prefers-reduced-motion:reduce){ .hint i{animation:none} }
+
+.cloud{position:absolute;left:50%;top:30%;z-index:8;transform:translate(-50%,-50%);opacity:0;pointer-events:none;will-change:transform,opacity}
+.cloud-float{position:relative;animation:bob 7s ease-in-out infinite;filter:drop-shadow(0 22px 28px rgba(0,0,0,.45)) drop-shadow(0 0 40px rgba(255,236,190,.28))}
+.cloud-float svg{display:block;width:100%;height:auto}
+.cloud-photo{position:absolute;left:50%;top:46%;width:34%;height:auto;transform:translate(-50%,-50%);border-radius:10px;border:3px solid #fff8e6;box-shadow:0 8px 22px rgba(60,40,25,.45);will-change:transform,opacity,filter}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+#guidePath{stroke:rgba(227,201,138,.22);stroke-dasharray:2 12;stroke-width:2}
+@media (prefers-reduced-motion:reduce){.cloud-float{animation:none}}

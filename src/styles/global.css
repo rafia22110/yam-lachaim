@@ -147,3 +147,16 @@ footer nav a:hover{color:var(--gold2)}
 .story p{font-size:20px;line-height:1.95;margin-bottom:1.2em}
 .story .q{font-family:var(--serif);font-size:28px;color:var(--gold2);line-height:1.5;margin:1.4em 0}
 @media(max-width:860px){.big-links{grid-template-columns:1fr}}
+
+.story-teaser .q{font-family:var(--serif);font-size:clamp(26px,4vw,44px);color:var(--gold2);line-height:1.4;margin-bottom:22px}
+.strip{position:relative;overflow:hidden;background:#120d0b;padding:14px 0}
+.strip-track{display:flex;gap:10px;width:max-content;animation:slide 70s linear infinite}
+.strip:hover .strip-track{animation-play-state:paused}
+.strip img{height:190px;width:auto;border-radius:6px;filter:sepia(.3) saturate(.9)}
+.strip img:hover{filter:none}
+.strip-cta{position:absolute;inset-block-end:24px;inset-inline-start:5vw;padding:10px 24px;border-radius:999px;background:var(--gold2);color:var(--ink);font-weight:500;z-index:2}
+@keyframes slide{to{transform:translateX(50%)}}
+@media (prefers-reduced-motion:reduce){.strip-track{animation:none}}
+.page-head{background:radial-gradient(ellipse at 85% 0%,rgba(200,163,91,.16),transparent 55%),var(--ink)}
+
+footer .names{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;font-family:var(--serif);font-size:18px;color:var(--cream);margin-bottom:6px;letter-spacing:.03em}
