@@ -103,7 +103,7 @@ function render(forceP){
 
   /* גיאומטריה: השער בראש הדף (במרכז); מעליו הענן עם תמונת ההורים שמגיע אליו בשיוט */
   const aw=Math.min(mobile?170:210,W*.46), ah=Math.min(mobile?250:300,H*.36);
-  const cwE=Math.min(mobile?300:380,W*.82), chE=cwE*.617;
+  const cwE=Math.min(mobile?210:266,W*.57), chE=cwE*.617;
   const stackH=chE*.78+ah, top0=Math.max(mobile?100:70,(H-stackH)/2-H*.07);
   const Gx=W/2, Gy=top0+chE*.78+ah/2, Ex=Gx, Ey=top0+chE/2;   /* עין הספירלה = מקום הענן מעל השער */
 
