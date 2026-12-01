@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import { allPosts, img, LIBRARY_URL, YOUTUBE_URL } from '../lib/site.js';
+const latest = allPosts.slice(0, 4);
+---
+<Base home={true}>
+  <Hero />
+
+  <section class="s light" id="learn">
+    <div class="wrap">
+      <div class="kicker rv">שלושה שערים</div>
+      <h2 class="rv">מה מחכה לכם בפנים</h2>
+      <p class="sub rv">מקום אחד שבו סבתא בת שמונים והנכדה בת שלושים יכולות לפגוש את אותו תוכן, כל אחת בדרכה.</p>
+      <div class="pillars">
+        <a class="card spot rv" href="/education/"><span class="n">1</span><h3>אגף חינוכי</h3><p>תכנים ללימוד ולהעמקה: פרשת שבוע, חגים, מנהגים וערכים, בשפה נעימה ונגישה לכולם.</p><span class="more">לאגף החינוכי ←</span></a>
+        <a class="card spot rv" href="/blog/"><span class="n">2</span><h3>הגות וסיפורי אליהו</h3><p>דפי הגות וסיפורי אליהו הנביא. מקום לעצור בו חמש דקות ולנשום.</p><span class="more">לקרוא ←</span></a>
+        <a class="card spot rv" href="/community/"><span class="n">3</span><h3>קהילה</h3><p>עלון שבועי, מפגשים ושולחן משותף. מקום שבו כולם מכבדים את כולם.</p><span class="more">להצטרף ←</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="s dark" id="eliyahu">
+    <div class="wrap eliyahu">
+      <div class="rv">
+        <div class="kicker">הגות</div>
+        <h2>דפי הגות וסיפורי אליהו</h2>
+        <p class="sub">הבלוג של "ים לחיים": מחשבות על הפרשה, החגים, ורגעים של משמעות מתוך החיים עצמם.</p>
+        <p style="margin-top:26px"><a class="btn" href="/blog/">לכל הכתבות</a></p>
+      </div>
+      <div class="posts">
+        {latest.map((p) => <a class="post rv" href={`/${p.slug}/`}><b>{p.title}</b><em>{p.category}</em></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="s light" id="more">
+    <div class="wrap">
+      <div class="kicker rv" style="color:var(--sea)">ועוד</div>
+      <h2 class="rv">ארון הספרים והסרטונים</h2>
+      <p class="sub rv" style="color:var(--ink)">תנ"ך, משנה, תלמוד, רמב"ם וסרטוני היסטוריה — נשארים במקום אחד, במרחק לחיצה.</p>
+      <div class="big-links">
+        <a class="big spot rv" href={LIBRARY_URL} target="_blank" rel="noopener" style="background:var(--sea);color:var(--cream)"><div><h3>ארון הספרים</h3><p>כל הטקסטים הקלאסיים, מסודרים ומקושרים.</p></div><span class="go">לארון הספרים ↗</span></a>
+        <a class="big spot rv" href={YOUTUBE_URL} target="_blank" rel="noopener" style="background:var(--ink);color:var(--cream)"><div><h3>ערוץ היוטיוב</h3><p>שיעורים, סיפורים וסרטוני היסטוריה.</p></div><span class="go">ליוטיוב ↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="s sea join" id="join">
+    <div class="wrap">
+      <div class="kicker" style="color:var(--gold2)">עלון שבועי</div>
+      <h2>הצטרפו לקהילה</h2>
+      <p class="sub" style="margin:0 auto">פעם בשבוע, לפני שבת: פרשה, סיפור והגות. לתיבת המייל.</p>
+      <form onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;font-size:20px&quot;>תודה! נשמח לראות אתכם.</p>'">
+        <input type="email" required placeholder="כתובת המייל שלכם" aria-label="אימייל">
+        <button type="submit">אני בפנים</button>
+      </form>
+    </div>
+  </section>
+
+  <script is:inline>
+    document.querySelectorAll('.spot').forEach(function(el){
+      el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--sx',(e.clientX-r.left)+'px');el.style.setProperty('--sy',(e.clientY-r.top)+'px')});
+    });
+  </script>
+</Base>

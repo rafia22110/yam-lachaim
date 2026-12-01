@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { allPosts, img, dateHe } from '../lib/site.js';
+export function getStaticPaths() {
+  return allPosts.map((p, i) => ({ params: { slug: p.slug }, props: { p, prev: allPosts[i + 1], next: allPosts[i - 1] } }));
+}
+const { p, prev, next } = Astro.props;
+const { Content } = p;
+---
+<Base title={p.title} description={`${p.category} — ${p.title}`} og={p.cover ? img(p.cover) : undefined}>
+  <article class="article">
+    <div class="narrow">
+      <div class="meta"><a href="/blog/">הבלוג</a> · {p.category} · {dateHe(p.date)}</div>
+      <h1>{p.title}</h1>
+      {p.youtube?.map((id) => <iframe class="yt" src={`https://www.youtube-nocookie.com/embed/${id}`} title={p.title} loading="lazy" allowfullscreen></iframe>)}
+      <div class="prose"><Content /></div>
+      {p.pages?.length > 0 && <div class="pages">{p.pages.map((s, i) => <img src={img(s)} alt={`${p.title} — עמוד ${i + 1}`} loading="lazy" />)}</div>}
+      {(p.pdf?.length > 0 || p.media?.length > 0) && <div class="files">
+        {p.pdf?.map((u, i) => <a href={img(u)} target="_blank" rel="noopener">PDF {i + 1}</a>)}
+        {p.media?.map((u, i) => <a href={img(u)} target="_blank" rel="noopener">הורדה {i + 1}</a>)}
+      </div>}
+      <div class="pn">
+        {next ? <a href={`/${next.slug}/`}>→ {next.title}</a> : <span></span>}
+        {prev ? <a href={`/${prev.slug}/`}>{prev.title} ←</a> : <span></span>}
+      </div>
+    </div>
+  </article>
+</Base>

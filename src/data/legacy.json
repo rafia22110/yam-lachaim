@@ -1,0 +1,1144 @@
+{
+ "tanakh": [
+  {
+   "title": "תורה",
+   "items": [
+    {
+     "title": "בראשית",
+     "href": "https://mechon-mamre.org/i/t/t0101.htm"
+    },
+    {
+     "title": "שמות",
+     "href": "https://mechon-mamre.org/i/t/t0201.htm"
+    },
+    {
+     "title": "ויקרא",
+     "href": "https://mechon-mamre.org/i/t/t0301.htm"
+    },
+    {
+     "title": "במדבר",
+     "href": "https://mechon-mamre.org/i/t/t0401.htm"
+    },
+    {
+     "title": "דברים",
+     "href": "https://mechon-mamre.org/i/t/t0501.htm"
+    }
+   ]
+  },
+  {
+   "title": "נביאים",
+   "items": [
+    {
+     "title": "יהושע",
+     "href": "https://mechon-mamre.org/i/t/t0601.htm"
+    },
+    {
+     "title": "שופטים",
+     "href": "https://mechon-mamre.org/i/t/t0701.htm"
+    },
+    {
+     "title": "שמואל א'",
+     "href": "https://mechon-mamre.org/i/t/t08a01.htm"
+    },
+    {
+     "title": "שמואל ב'",
+     "href": "https://mechon-mamre.org/i/t/t08b01.htm"
+    },
+    {
+     "title": "מלכים א'",
+     "href": "https://mechon-mamre.org/i/t/t09a01.htm"
+    },
+    {
+     "title": "מלכים ב'",
+     "href": "https://mechon-mamre.org/i/t/t09b01.htm"
+    },
+    {
+     "title": "ישעיהו",
+     "href": "https://mechon-mamre.org/i/t/t1001.htm"
+    },
+    {
+     "title": "ירמיהו",
+     "href": "https://mechon-mamre.org/i/t/t1101.htm"
+    },
+    {
+     "title": "יחזקאל",
+     "href": "https://mechon-mamre.org/i/t/t1201.htm"
+    },
+    {
+     "title": "הושע",
+     "href": "https://mechon-mamre.org/i/t/t1301.htm"
+    },
+    {
+     "title": "יואל",
+     "href": "https://mechon-mamre.org/i/t/t1401.htm"
+    },
+    {
+     "title": "עמוס",
+     "href": "https://mechon-mamre.org/i/t/t1501.htm"
+    },
+    {
+     "title": "עובדיה",
+     "href": "https://mechon-mamre.org/i/t/t1601.htm"
+    },
+    {
+     "title": "יונה",
+     "href": "https://mechon-mamre.org/i/t/t1701.htm"
+    },
+    {
+     "title": "מיכה",
+     "href": "https://mechon-mamre.org/i/t/t1801.htm"
+    },
+    {
+     "title": "נחום",
+     "href": "https://mechon-mamre.org/i/t/t1901.htm"
+    },
+    {
+     "title": "חבקוק",
+     "href": "https://mechon-mamre.org/i/t/t2001.htm"
+    },
+    {
+     "title": "צפניה",
+     "href": "https://mechon-mamre.org/i/t/t2101.htm"
+    },
+    {
+     "title": "חגי",
+     "href": "https://mechon-mamre.org/i/t/t2201.htm"
+    },
+    {
+     "title": "זכריה",
+     "href": "https://mechon-mamre.org/i/t/t2301.htm"
+    },
+    {
+     "title": "מלאכי",
+     "href": "https://mechon-mamre.org/i/t/t2401.htm"
+    }
+   ]
+  },
+  {
+   "title": "כתובים",
+   "items": [
+    {
+     "title": "דברי הימים א'",
+     "href": "https://mechon-mamre.org/i/t/t25a01.htm"
+    },
+    {
+     "title": "דברי הימים ב'",
+     "href": "https://mechon-mamre.org/i/t/t25b01.htm"
+    },
+    {
+     "title": "תהלים",
+     "href": "https://mechon-mamre.org/i/t/t2601.htm"
+    },
+    {
+     "title": "איוב",
+     "href": "https://mechon-mamre.org/i/t/t2701.htm"
+    },
+    {
+     "title": "משלי",
+     "href": "https://mechon-mamre.org/i/t/t2801.htm"
+    },
+    {
+     "title": "רות",
+     "href": "https://mechon-mamre.org/i/t/t2901.htm"
+    },
+    {
+     "title": "שיר השירים",
+     "href": "https://mechon-mamre.org/i/t/t3001.htm"
+    },
+    {
+     "title": "קוהלת",
+     "href": "https://mechon-mamre.org/i/t/t3101.htm"
+    },
+    {
+     "title": "איכה",
+     "href": "https://mechon-mamre.org/i/t/t3201.htm"
+    },
+    {
+     "title": "אסתר",
+     "href": "https://mechon-mamre.org/i/t/t3301.htm"
+    },
+    {
+     "title": "דניאל",
+     "href": "https://mechon-mamre.org/i/t/t3401.htm"
+    },
+    {
+     "title": "עזרא/נחמיה",
+     "href": "https://mechon-mamre.org/i/t/t35.htm"
+    }
+   ]
+  }
+ ],
+ "bavli": [
+  {
+   "title": "ברכות",
+   "href": "https://mechon-mamre.org/b/l/l1101.htm"
+  },
+  {
+   "title": "שבת",
+   "href": "https://mechon-mamre.org/b/l/l2101.htm"
+  },
+  {
+   "title": "עירובין",
+   "href": "https://mechon-mamre.org/b/l/l2201.htm"
+  },
+  {
+   "title": "פסחים",
+   "href": "https://mechon-mamre.org/b/l/l2301.htm"
+  },
+  {
+   "title": "ראש השנה",
+   "href": "https://mechon-mamre.org/b/l/l2401.htm"
+  },
+  {
+   "title": "יומא",
+   "href": "https://mechon-mamre.org/b/l/l2501.htm"
+  },
+  {
+   "title": "סוכה",
+   "href": "https://mechon-mamre.org/b/l/l2601.htm"
+  },
+  {
+   "title": "ביצה",
+   "href": "https://mechon-mamre.org/b/l/l2701.htm"
+  },
+  {
+   "title": "תענית",
+   "href": "https://mechon-mamre.org/b/l/l2801.htm"
+  },
+  {
+   "title": "מגילה",
+   "href": "https://mechon-mamre.org/b/l/l2901.htm"
+  },
+  {
+   "title": "מועד קטן",
+   "href": "https://mechon-mamre.org/b/l/l2a01.htm"
+  },
+  {
+   "title": "חגיגה",
+   "href": "https://mechon-mamre.org/b/l/l2b01.htm"
+  },
+  {
+   "title": "יבמות",
+   "href": "https://mechon-mamre.org/b/l/l3101.htm"
+  },
+  {
+   "title": "כתובות",
+   "href": "https://mechon-mamre.org/b/l/l3201.htm"
+  },
+  {
+   "title": "נדרים",
+   "href": "https://mechon-mamre.org/b/l/l3301.htm"
+  },
+  {
+   "title": "נזיר",
+   "href": "https://mechon-mamre.org/b/l/l3401.htm"
+  },
+  {
+   "title": "סוטה",
+   "href": "https://mechon-mamre.org/b/l/l3501.htm"
+  },
+  {
+   "title": "גיטין",
+   "href": "https://mechon-mamre.org/b/l/l3601.htm"
+  },
+  {
+   "title": "קידושין",
+   "href": "https://mechon-mamre.org/b/l/l3701.htm"
+  },
+  {
+   "title": "בבא קמא",
+   "href": "https://mechon-mamre.org/b/l/l4101.htm"
+  },
+  {
+   "title": "בבא מציעא",
+   "href": "https://mechon-mamre.org/b/l/l4201.htm"
+  },
+  {
+   "title": "בבא בתרא",
+   "href": "https://mechon-mamre.org/b/l/l4301.htm"
+  },
+  {
+   "title": "סנהדרין",
+   "href": "https://mechon-mamre.org/b/l/l4401.htm"
+  },
+  {
+   "title": "מכות",
+   "href": "https://mechon-mamre.org/b/l/l4501.htm"
+  },
+  {
+   "title": "שבועות",
+   "href": "https://mechon-mamre.org/b/l/l4601.htm"
+  },
+  {
+   "title": "עבודה זרה",
+   "href": "https://mechon-mamre.org/b/l/l4701.htm"
+  },
+  {
+   "title": "הוריות",
+   "href": "https://mechon-mamre.org/b/l/l4801.htm"
+  },
+  {
+   "title": "זבחים",
+   "href": "https://mechon-mamre.org/b/l/l5101.htm"
+  },
+  {
+   "title": "מנחות",
+   "href": "https://mechon-mamre.org/b/l/l5201.htm"
+  },
+  {
+   "title": "חולין",
+   "href": "https://mechon-mamre.org/b/l/l5301.htm"
+  },
+  {
+   "title": "בכורות",
+   "href": "https://mechon-mamre.org/b/l/l5401.htm"
+  },
+  {
+   "title": "ערכין",
+   "href": "https://mechon-mamre.org/b/l/l5501.htm"
+  },
+  {
+   "title": "תמורה",
+   "href": "https://mechon-mamre.org/b/l/l5601.htm"
+  },
+  {
+   "title": "כריתות",
+   "href": "https://mechon-mamre.org/b/l/l5701.htm"
+  },
+  {
+   "title": "מעילה",
+   "href": "https://mechon-mamre.org/b/l/l5801.htm"
+  },
+  {
+   "title": "תמיד",
+   "href": "https://mechon-mamre.org/b/l/l5901.htm"
+  },
+  {
+   "title": "נידה",
+   "href": "https://mechon-mamre.org/b/l/l6101.htm"
+  }
+ ],
+ "yerushalmi": [
+  {
+   "title": "ברכות",
+   "href": "https://mechon-mamre.org/b/r/r1101.htm"
+  },
+  {
+   "title": "פיאה",
+   "href": "https://mechon-mamre.org/b/r/r1201.htm"
+  },
+  {
+   "title": "דמאי",
+   "href": "https://mechon-mamre.org/b/r/r1301.htm"
+  },
+  {
+   "title": "כלאיים",
+   "href": "https://mechon-mamre.org/b/r/r1401.htm"
+  },
+  {
+   "title": "שביעית",
+   "href": "https://mechon-mamre.org/b/r/r1501.htm"
+  },
+  {
+   "title": "תרומות",
+   "href": "https://mechon-mamre.org/b/r/r1601.htm"
+  },
+  {
+   "title": "מעשרות",
+   "href": "https://mechon-mamre.org/b/r/r1701.htm"
+  },
+  {
+   "title": "מעשר שני",
+   "href": "https://mechon-mamre.org/b/r/r1801.htm"
+  },
+  {
+   "title": "חלה",
+   "href": "https://mechon-mamre.org/b/r/r1901.htm"
+  },
+  {
+   "title": "עורלה",
+   "href": "https://mechon-mamre.org/b/r/r1a01.htm"
+  },
+  {
+   "title": "ביכורים",
+   "href": "https://mechon-mamre.org/b/r/r1b01.htm"
+  },
+  {
+   "title": "שבת",
+   "href": "https://mechon-mamre.org/b/r/r2101.htm"
+  },
+  {
+   "title": "עירובין",
+   "href": "https://mechon-mamre.org/b/r/r2201.htm"
+  },
+  {
+   "title": "פסחים",
+   "href": "https://mechon-mamre.org/b/r/r2301.htm"
+  },
+  {
+   "title": "יומא",
+   "href": "https://mechon-mamre.org/b/r/r2401.htm"
+  },
+  {
+   "title": "שקלים",
+   "href": "https://mechon-mamre.org/b/r/r2501.htm"
+  },
+  {
+   "title": "ראש השנה",
+   "href": "https://mechon-mamre.org/b/r/r2601.htm"
+  },
+  {
+   "title": "סוכה",
+   "href": "https://mechon-mamre.org/b/r/r2701.htm"
+  },
+  {
+   "title": "ביצה",
+   "href": "https://mechon-mamre.org/b/r/r2801.htm"
+  },
+  {
+   "title": "תענית",
+   "href": "https://mechon-mamre.org/b/r/r2901.htm"
+  },
+  {
+   "title": "מגילה",
+   "href": "https://mechon-mamre.org/b/r/r2a01.htm"
+  },
+  {
+   "title": "חגיגה",
+   "href": "https://mechon-mamre.org/b/r/r2b01.htm"
+  },
+  {
+   "title": "מועד קטן",
+   "href": "https://mechon-mamre.org/b/r/r2c01.htm"
+  },
+  {
+   "title": "יבמות",
+   "href": "https://mechon-mamre.org/b/r/r3101.htm"
+  },
+  {
+   "title": "כתובות",
+   "href": "https://mechon-mamre.org/b/r/r3201.htm"
+  },
+  {
+   "title": "נדרים",
+   "href": "https://mechon-mamre.org/b/r/r3301.htm"
+  },
+  {
+   "title": "נזיר",
+   "href": "https://mechon-mamre.org/b/r/r3401.htm"
+  },
+  {
+   "title": "גיטין",
+   "href": "https://mechon-mamre.org/b/r/r3501.htm"
+  },
+  {
+   "title": "קידושין",
+   "href": "https://mechon-mamre.org/b/r/r3601.htm"
+  },
+  {
+   "title": "סוטה",
+   "href": "https://mechon-mamre.org/b/r/r3701.htm"
+  },
+  {
+   "title": "בבא קמא",
+   "href": "https://mechon-mamre.org/b/r/r4101.htm"
+  },
+  {
+   "title": "בבא מציעא",
+   "href": "https://mechon-mamre.org/b/r/r4201.htm"
+  },
+  {
+   "title": "בבא בתרא",
+   "href": "https://mechon-mamre.org/b/r/r4301.htm"
+  },
+  {
+   "title": "שבועות",
+   "href": "https://mechon-mamre.org/b/r/r4401.htm"
+  },
+  {
+   "title": "מכות",
+   "href": "https://mechon-mamre.org/b/r/r4501.htm"
+  },
+  {
+   "title": "סנהדרין",
+   "href": "https://mechon-mamre.org/b/r/r4601.htm"
+  },
+  {
+   "title": "עבודה זרה",
+   "href": "https://mechon-mamre.org/b/r/r4701.htm"
+  },
+  {
+   "title": "הוריות",
+   "href": "https://mechon-mamre.org/b/r/r4801.htm"
+  },
+  {
+   "title": "נידה",
+   "href": "https://mechon-mamre.org/b/r/r6101.htm"
+  }
+ ],
+ "mishna": [
+  {
+   "title": "ברכות",
+   "href": "https://mechon-mamre.org/b/h/h11.htm"
+  },
+  {
+   "title": "פיאה",
+   "href": "https://mechon-mamre.org/b/h/h12.htm"
+  },
+  {
+   "title": "דמאי",
+   "href": "https://mechon-mamre.org/b/h/h13.htm"
+  },
+  {
+   "title": "כלאיים",
+   "href": "https://mechon-mamre.org/b/h/h14.htm"
+  },
+  {
+   "title": "שביעית",
+   "href": "https://mechon-mamre.org/b/h/h15.htm"
+  },
+  {
+   "title": "תרומות",
+   "href": "https://mechon-mamre.org/b/h/h16.htm"
+  },
+  {
+   "title": "מעשרות",
+   "href": "https://mechon-mamre.org/b/h/h17.htm"
+  },
+  {
+   "title": "מעשר שני",
+   "href": "https://mechon-mamre.org/b/h/h18.htm"
+  },
+  {
+   "title": "חלה",
+   "href": "https://mechon-mamre.org/b/h/h19.htm"
+  },
+  {
+   "title": "עורלה",
+   "href": "https://mechon-mamre.org/b/h/h1a.htm"
+  },
+  {
+   "title": "ביכורים",
+   "href": "https://mechon-mamre.org/b/h/h1b.htm"
+  },
+  {
+   "title": "שבת",
+   "href": "https://mechon-mamre.org/b/h/h21.htm"
+  },
+  {
+   "title": "עירובין",
+   "href": "https://mechon-mamre.org/b/h/h22.htm"
+  },
+  {
+   "title": "פסחים",
+   "href": "https://mechon-mamre.org/b/h/h23.htm"
+  },
+  {
+   "title": "שקלים",
+   "href": "https://mechon-mamre.org/b/h/h24.htm"
+  },
+  {
+   "title": "יומא",
+   "href": "https://mechon-mamre.org/b/h/h25.htm"
+  },
+  {
+   "title": "סוכה",
+   "href": "https://mechon-mamre.org/b/h/h26.htm"
+  },
+  {
+   "title": "ביצה",
+   "href": "https://mechon-mamre.org/b/h/h27.htm"
+  },
+  {
+   "title": "ראש השנה",
+   "href": "https://mechon-mamre.org/b/h/h28.htm"
+  },
+  {
+   "title": "תענית",
+   "href": "https://mechon-mamre.org/b/h/h29.htm"
+  },
+  {
+   "title": "מגילה",
+   "href": "https://mechon-mamre.org/b/h/h2a.htm"
+  },
+  {
+   "title": "מועד קטן",
+   "href": "https://mechon-mamre.org/b/h/h2b.htm"
+  },
+  {
+   "title": "חגיגה",
+   "href": "https://mechon-mamre.org/b/h/h2c.htm"
+  },
+  {
+   "title": "יבמות",
+   "href": "https://mechon-mamre.org/b/h/h31.htm"
+  },
+  {
+   "title": "כתובות",
+   "href": "https://mechon-mamre.org/b/h/h32.htm"
+  },
+  {
+   "title": "נדרים",
+   "href": "https://mechon-mamre.org/b/h/h33.htm"
+  },
+  {
+   "title": "נזיר",
+   "href": "https://mechon-mamre.org/b/h/h34.htm"
+  },
+  {
+   "title": "סוטה",
+   "href": "https://mechon-mamre.org/b/h/h35.htm"
+  },
+  {
+   "title": "גיטין",
+   "href": "https://mechon-mamre.org/b/h/h36.htm"
+  },
+  {
+   "title": "קידושין",
+   "href": "https://mechon-mamre.org/b/h/h37.htm"
+  },
+  {
+   "title": "בבא קמא",
+   "href": "https://mechon-mamre.org/b/h/h41.htm"
+  },
+  {
+   "title": "בבא מציעא",
+   "href": "https://mechon-mamre.org/b/h/h42.htm"
+  },
+  {
+   "title": "בבא בתרא",
+   "href": "https://mechon-mamre.org/b/h/h43.htm"
+  },
+  {
+   "title": "סנהדרין",
+   "href": "https://mechon-mamre.org/b/h/h44.htm"
+  },
+  {
+   "title": "מכות",
+   "href": "https://mechon-mamre.org/b/h/h45.htm"
+  },
+  {
+   "title": "שבועות",
+   "href": "https://mechon-mamre.org/b/h/h46.htm"
+  },
+  {
+   "title": "עדייות",
+   "href": "https://mechon-mamre.org/b/h/h47.htm"
+  },
+  {
+   "title": "עבודה זרה",
+   "href": "https://mechon-mamre.org/b/h/h48.htm"
+  },
+  {
+   "title": "אבות",
+   "href": "https://mechon-mamre.org/b/h/h49.htm"
+  },
+  {
+   "title": "הוריות",
+   "href": "https://mechon-mamre.org/b/h/h4a.htm"
+  },
+  {
+   "title": "זבחים",
+   "href": "https://mechon-mamre.org/b/h/h51.htm"
+  },
+  {
+   "title": "מנחות",
+   "href": "https://mechon-mamre.org/b/h/h52.htm"
+  },
+  {
+   "title": "חולין",
+   "href": "https://mechon-mamre.org/b/h/h53.htm"
+  },
+  {
+   "title": "בכורות",
+   "href": "https://mechon-mamre.org/b/h/h54.htm"
+  },
+  {
+   "title": "ערכין",
+   "href": "https://mechon-mamre.org/b/h/h55.htm"
+  },
+  {
+   "title": "תמורה",
+   "href": "https://mechon-mamre.org/b/h/h56.htm"
+  },
+  {
+   "title": "כרתות",
+   "href": "https://mechon-mamre.org/b/h/h57.htm"
+  },
+  {
+   "title": "מעילה",
+   "href": "https://mechon-mamre.org/b/h/h58.htm"
+  },
+  {
+   "title": "תמיד",
+   "href": "https://mechon-mamre.org/b/h/h59.htm"
+  },
+  {
+   "title": "מידות",
+   "href": "https://mechon-mamre.org/b/h/h5a.htm"
+  },
+  {
+   "title": "קינים",
+   "href": "https://mechon-mamre.org/b/h/h5b.htm"
+  },
+  {
+   "title": "כלים",
+   "href": "https://mechon-mamre.org/b/h/h61.htm"
+  },
+  {
+   "title": "אוהלות",
+   "href": "https://mechon-mamre.org/b/h/h62.htm"
+  },
+  {
+   "title": "נגעים",
+   "href": "https://mechon-mamre.org/b/h/h63.htm"
+  },
+  {
+   "title": "פרה",
+   "href": "https://mechon-mamre.org/b/h/h64.htm"
+  },
+  {
+   "title": "טהרות",
+   "href": "https://mechon-mamre.org/b/h/h65.htm"
+  },
+  {
+   "title": "מקוות",
+   "href": "https://mechon-mamre.org/b/h/h66.htm"
+  },
+  {
+   "title": "נידה",
+   "href": "https://mechon-mamre.org/b/h/h67.htm"
+  },
+  {
+   "title": "מכשירין",
+   "href": "https://mechon-mamre.org/b/h/h68.htm"
+  },
+  {
+   "title": "זבים",
+   "href": "https://mechon-mamre.org/b/h/h69.htm"
+  },
+  {
+   "title": "טבול יום",
+   "href": "https://mechon-mamre.org/b/h/h6a.htm"
+  },
+  {
+   "title": "ידיים",
+   "href": "https://mechon-mamre.org/b/h/h6b.htm"
+  },
+  {
+   "title": "עוקצים",
+   "href": "https://mechon-mamre.org/b/h/h6c.htm"
+  }
+ ],
+ "rambam": [
+  {
+   "title": "הקדמה",
+   "href": "https://mechon-mamre.org/i/0000n.htm"
+  },
+  {
+   "title": "ספר המדע",
+   "href": "https://mechon-mamre.org/i/1n.htm"
+  },
+  {
+   "title": "ספר אהבה",
+   "href": "https://mechon-mamre.org/i/2n.htm"
+  },
+  {
+   "title": "ספר זמנים",
+   "href": "https://mechon-mamre.org/i/3n.htm"
+  },
+  {
+   "title": "ספר נשים",
+   "href": "https://mechon-mamre.org/i/4n.htm"
+  },
+  {
+   "title": "ספר קדושה",
+   "href": "https://mechon-mamre.org/i/5n.htm"
+  },
+  {
+   "title": "ספר הפלאה",
+   "href": "https://mechon-mamre.org/i/6n.htm"
+  },
+  {
+   "title": "ספר זרעים",
+   "href": "https://mechon-mamre.org/i/7n.htm"
+  },
+  {
+   "title": "ספר עבודה",
+   "href": "https://mechon-mamre.org/i/8n.htm"
+  },
+  {
+   "title": "ספר הקרבנות",
+   "href": "https://mechon-mamre.org/i/9n.htm"
+  },
+  {
+   "title": "ספר טהרה",
+   "href": "https://mechon-mamre.org/i/an.htm"
+  },
+  {
+   "title": "ספר נזקים",
+   "href": "https://mechon-mamre.org/i/bn.htm"
+  },
+  {
+   "title": "ספר קניין",
+   "href": "https://mechon-mamre.org/i/cn.htm"
+  },
+  {
+   "title": "ספר משפטים",
+   "href": "https://mechon-mamre.org/i/dn.htm"
+  },
+  {
+   "title": "ספר שופטים",
+   "href": "https://mechon-mamre.org/i/en.htm"
+  },
+  {
+   "title": "הלכות יסודי התורה",
+   "href": "https://mechon-mamre.org/i/1100n.htm"
+  },
+  {
+   "title": "הלכות דעות",
+   "href": "https://mechon-mamre.org/i/1200n.htm"
+  },
+  {
+   "title": "הלכות תלמוד תורה",
+   "href": "https://mechon-mamre.org/i/1300n.htm"
+  },
+  {
+   "title": "הלכות עבודה זרה וחוקות הגויים",
+   "href": "https://mechon-mamre.org/i/1400n.htm"
+  },
+  {
+   "title": "הלכות תשובה",
+   "href": "https://mechon-mamre.org/i/1500n.htm"
+  },
+  {
+   "title": "הלכות קרית שמע",
+   "href": "https://mechon-mamre.org/i/2100n.htm"
+  },
+  {
+   "title": "הלכות תפילה וברכת כוהנים",
+   "href": "https://mechon-mamre.org/i/2200n.htm"
+  },
+  {
+   "title": "הלכות תפילין ומזוזה וספר תורה",
+   "href": "https://mechon-mamre.org/i/2300n.htm"
+  },
+  {
+   "title": "הלכות ציצית",
+   "href": "https://mechon-mamre.org/i/2400n.htm"
+  },
+  {
+   "title": "הלכות ברכות",
+   "href": "https://mechon-mamre.org/i/2500n.htm"
+  },
+  {
+   "title": "הלכות מילה",
+   "href": "https://mechon-mamre.org/i/2600n.htm"
+  },
+  {
+   "title": "סדר התפילה",
+   "href": "https://mechon-mamre.org/i/2700n.htm"
+  },
+  {
+   "title": "הלכות שבת",
+   "href": "https://mechon-mamre.org/i/3100n.htm"
+  },
+  {
+   "title": "הלכות עירובין",
+   "href": "https://mechon-mamre.org/i/3200n.htm"
+  },
+  {
+   "title": "הלכות שביתת עשור",
+   "href": "https://mechon-mamre.org/i/3300n.htm"
+  },
+  {
+   "title": "הלכות שביתת יום טוב",
+   "href": "https://mechon-mamre.org/i/3400n.htm"
+  },
+  {
+   "title": "הלכות חמץ ומצה",
+   "href": "https://mechon-mamre.org/i/3500n.htm"
+  },
+  {
+   "title": "הלכות שופר וסוכה ולולב",
+   "href": "https://mechon-mamre.org/i/3600n.htm"
+  },
+  {
+   "title": "הלכות שקלים",
+   "href": "https://mechon-mamre.org/i/3700n.htm"
+  },
+  {
+   "title": "הלכות קידוש החודש",
+   "href": "https://mechon-mamre.org/i/3800n.htm"
+  },
+  {
+   "title": "הלכות תענייות",
+   "href": "https://mechon-mamre.org/i/3900n.htm"
+  },
+  {
+   "title": "הלכות מגילה וחנוכה",
+   "href": "https://mechon-mamre.org/i/3a00n.htm"
+  },
+  {
+   "title": "הלכות אישות",
+   "href": "https://mechon-mamre.org/i/4100n.htm"
+  },
+  {
+   "title": "הלכות גירושין",
+   "href": "https://mechon-mamre.org/i/4200n.htm"
+  },
+  {
+   "title": "הלכות ייבום וחליצה",
+   "href": "https://mechon-mamre.org/i/4300n.htm"
+  },
+  {
+   "title": "הלכות נערה בתולה",
+   "href": "https://mechon-mamre.org/i/4400n.htm"
+  },
+  {
+   "title": "הלכות סוטה",
+   "href": "https://mechon-mamre.org/i/4500n.htm"
+  },
+  {
+   "title": "הלכות איסורי ביאה",
+   "href": "https://mechon-mamre.org/i/5100n.htm"
+  },
+  {
+   "title": "הלכות מאכלות אסורות",
+   "href": "https://mechon-mamre.org/i/5200n.htm"
+  },
+  {
+   "title": "הלכות שחיטה",
+   "href": "https://mechon-mamre.org/i/5300n.htm"
+  },
+  {
+   "title": "הלכות שבועות",
+   "href": "https://mechon-mamre.org/i/6100n.htm"
+  },
+  {
+   "title": "הלכות נדרים",
+   "href": "https://mechon-mamre.org/i/6200n.htm"
+  },
+  {
+   "title": "הלכות נזירות",
+   "href": "https://mechon-mamre.org/i/6300n.htm"
+  },
+  {
+   "title": "הלכות ערכים וחרמים",
+   "href": "https://mechon-mamre.org/i/6400n.htm"
+  },
+  {
+   "title": "הלכות כלאיים",
+   "href": "https://mechon-mamre.org/i/7100n.htm"
+  },
+  {
+   "title": "הלכות מתנות עניים",
+   "href": "https://mechon-mamre.org/i/7200n.htm"
+  },
+  {
+   "title": "הלכות תרומות",
+   "href": "https://mechon-mamre.org/i/7300n.htm"
+  },
+  {
+   "title": "הלכות מעשרות",
+   "href": "https://mechon-mamre.org/i/7400n.htm"
+  },
+  {
+   "title": "הלכות מעשר שני ונטע רבעי",
+   "href": "https://mechon-mamre.org/i/7500n.htm"
+  },
+  {
+   "title": "הלכות ביכורים ושאר מתנות כהונה שבגבולין",
+   "href": "https://mechon-mamre.org/i/7600n.htm"
+  },
+  {
+   "title": "הלכות שמיטה ויובל",
+   "href": "https://mechon-mamre.org/i/7700n.htm"
+  },
+  {
+   "title": "הלכות בית הבחירה",
+   "href": "https://mechon-mamre.org/i/8100n.htm"
+  },
+  {
+   "title": "הלכות כלי המקדש והעובדים בו",
+   "href": "https://mechon-mamre.org/i/8200n.htm"
+  },
+  {
+   "title": "הלכות ביאת המקדש",
+   "href": "https://mechon-mamre.org/i/8300n.htm"
+  },
+  {
+   "title": "הלכות איסורי מזבח",
+   "href": "https://mechon-mamre.org/i/8400n.htm"
+  },
+  {
+   "title": "הלכות מעשה הקרבנות",
+   "href": "https://mechon-mamre.org/i/8500n.htm"
+  },
+  {
+   "title": "הלכות תמידין ומוספין",
+   "href": "https://mechon-mamre.org/i/8600n.htm"
+  },
+  {
+   "title": "הלכות פסולי המוקדשין",
+   "href": "https://mechon-mamre.org/i/8700n.htm"
+  },
+  {
+   "title": "הלכות עבודת יום הכיפורים",
+   "href": "https://mechon-mamre.org/i/8800n.htm"
+  },
+  {
+   "title": "הלכות מעילה",
+   "href": "https://mechon-mamre.org/i/8900n.htm"
+  },
+  {
+   "title": "הלכות קרבן פסח",
+   "href": "https://mechon-mamre.org/i/9100n.htm"
+  },
+  {
+   "title": "הלכות חגיגה",
+   "href": "https://mechon-mamre.org/i/9200n.htm"
+  },
+  {
+   "title": "הלכות בכורות",
+   "href": "https://mechon-mamre.org/i/9300n.htm"
+  },
+  {
+   "title": "הלכות שגגות",
+   "href": "https://mechon-mamre.org/i/9400n.htm"
+  },
+  {
+   "title": "הלכות מחוסרי כפרה",
+   "href": "https://mechon-mamre.org/i/9500n.htm"
+  },
+  {
+   "title": "הלכות תמורה",
+   "href": "https://mechon-mamre.org/i/9600n.htm"
+  },
+  {
+   "title": "הלכות טומאת מת",
+   "href": "https://mechon-mamre.org/i/a100n.htm"
+  },
+  {
+   "title": "הלכות פרה אדומה",
+   "href": "https://mechon-mamre.org/i/a200n.htm"
+  },
+  {
+   "title": "הלכות טומאת צרעת",
+   "href": "https://mechon-mamre.org/i/a300n.htm"
+  },
+  {
+   "title": "הלכות מטמאי משכב ומושב",
+   "href": "https://mechon-mamre.org/i/a400n.htm"
+  },
+  {
+   "title": "הלכות שאר אבות הטמאות",
+   "href": "https://mechon-mamre.org/i/a500n.htm"
+  },
+  {
+   "title": "הלכות טומאת אוכלין",
+   "href": "https://mechon-mamre.org/i/a600n.htm"
+  },
+  {
+   "title": "הלכות כלים",
+   "href": "https://mechon-mamre.org/i/a700n.htm"
+  },
+  {
+   "title": "הלכות מקוות",
+   "href": "https://mechon-mamre.org/i/a800n.htm"
+  },
+  {
+   "title": "הלכות נזקי ממון",
+   "href": "https://mechon-mamre.org/i/b100n.htm"
+  },
+  {
+   "title": "הלכות גניבה",
+   "href": "https://mechon-mamre.org/i/b200n.htm"
+  },
+  {
+   "title": "הלכות גזילה ואבידה",
+   "href": "https://mechon-mamre.org/i/b300n.htm"
+  },
+  {
+   "title": "הלכות חובל ומזיק",
+   "href": "https://mechon-mamre.org/i/b400n.htm"
+  },
+  {
+   "title": "הלכות רוצח ושמירת נפש",
+   "href": "https://mechon-mamre.org/i/b500n.htm"
+  },
+  {
+   "title": "הלכות מכירה",
+   "href": "https://mechon-mamre.org/i/c100n.htm"
+  },
+  {
+   "title": "הלכות זכייה ומתנה",
+   "href": "https://mechon-mamre.org/i/c200n.htm"
+  },
+  {
+   "title": "הלכות שכנים",
+   "href": "https://mechon-mamre.org/i/c300n.htm"
+  },
+  {
+   "title": "הלכות שלוחין ושותפין",
+   "href": "https://mechon-mamre.org/i/c400n.htm"
+  },
+  {
+   "title": "הלכות עבדים",
+   "href": "https://mechon-mamre.org/i/c500n.htm"
+  },
+  {
+   "title": "הלכות שכירות",
+   "href": "https://mechon-mamre.org/i/d100n.htm"
+  },
+  {
+   "title": "הלכות שאלה ופיקדון",
+   "href": "https://mechon-mamre.org/i/d200n.htm"
+  },
+  {
+   "title": "הלכות מלווה ולווה",
+   "href": "https://mechon-mamre.org/i/d300n.htm"
+  },
+  {
+   "title": "הלכות טוען ונטען",
+   "href": "https://mechon-mamre.org/i/d400n.htm"
+  },
+  {
+   "title": "הלכות נחלות",
+   "href": "https://mechon-mamre.org/i/d500n.htm"
+  },
+  {
+   "title": "הלכות סנהדרין והעונשין המסורין להם",
+   "href": "https://mechon-mamre.org/i/e100n.htm"
+  },
+  {
+   "title": "הלכות עדות",
+   "href": "https://mechon-mamre.org/i/e200n.htm"
+  },
+  {
+   "title": "הלכות ממרים",
+   "href": "https://mechon-mamre.org/i/e300n.htm"
+  },
+  {
+   "title": "הלכות אבל",
+   "href": "https://mechon-mamre.org/i/e400n.htm"
+  },
+  {
+   "title": "הלכות מלכים ומלחמות",
+   "href": "https://mechon-mamre.org/i/e500n.htm"
+  }
+ ],
+ "history_videos": [
+  "byO3lELHpKY",
+  "FAS-P4RXkcU",
+  "Gn3ecAQ6e6A",
+  "6JtpT8t4bmM",
+  "hlgN0-8JC5s",
+  "4hbNFwF45FY",
+  "_k1oGY0y5Ww",
+  "wyf7J_UskDE",
+  "oHlFG1YWJkg",
+  "BexnnYJS9SQ"
+ ],
+ "today_embed": "https://lookerstudio.google.com/embed/reporting/15fe8032-58b7-464d-8173-681b1e41989c/page/page_12345"
+}

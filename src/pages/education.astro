@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { LIBRARY_URL, YOUTUBE_URL } from '../lib/site.js';
+---
+<Base title="אגף חינוכי" description="תכנים חינוכיים ליהדות ישראלית מחברת — לכל גיל ולכל קהל.">
+  <div class="page-head"><div class="wrap"><div class="kicker">אגף חינוכי</div><h1 class="pt">ללמוד יחד</h1>
+    <p class="sub">תכנים לכל גיל, בשפה נעימה, בלי פוליטיקה. האגף נבנה בימים אלה ויתמלא בתכנים חדשים.</p></div></div>
+  <section class="s light" style="padding-top:60px"><div class="wrap">
+    <div class="sec-grid">
+      <div class="card spot"><span class="soon">בקרוב</span><h3>לילדים</h3><p>סיפורים, חידות ופעילויות לחגים ולשבת.</p></div>
+      <div class="card spot"><span class="soon">בקרוב</span><h3>לנוער</h3><p>שאלות גדולות, תשובות פתוחות ומפגש עם המסורת.</p></div>
+      <div class="card spot"><span class="soon">בקרוב</span><h3>למשפחות</h3><p>מדריכים לשולחן שבת ולחגים, לקרוא ולעשות יחד.</p></div>
+      <div class="card spot"><span class="soon">בקרוב</span><h3>למבוגרים</h3><p>הגות, פרשה והעמקה בקצב שלכם.</p></div>
+    </div>
+    <div class="big-links">
+      <a class="big" href="/blog/" style="background:var(--ink);color:var(--cream)"><div><h3>פרשת השבוע והגות</h3><p>הכתבות שכבר כאן.</p></div><span class="go">לבלוג</span></a>
+      <a class="big" href={LIBRARY_URL} target="_blank" rel="noopener" style="background:var(--sea);color:var(--cream)"><div><h3>ארון הספרים</h3><p>התנ"ך והספרות הקלאסית.</p></div><span class="go">לארון ↗</span></a>
+    </div>
+  </div></section>
+</Base>

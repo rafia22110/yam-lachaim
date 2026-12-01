@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTACT_EMAIL, YOUTUBE_URL } from '../lib/site.js';
+---
+<Base title="יצירת קשר">
+  <div class="page-head"><div class="wrap"><div class="kicker">נשמח לשמוע</div><h1 class="pt">יצירת קשר</h1></div></div>
+  <section class="s light" style="padding-top:60px"><div class="narrow story">
+    {CONTACT_EMAIL ? <p>כתבו לנו: <a href={`mailto:${CONTACT_EMAIL}`} style="color:var(--sea)">{CONTACT_EMAIL}</a></p> : <p>דרכי הקשר יתווספו בקרוב. בינתיים אפשר להירשם לעלון השבועי בעמוד הקהילה.</p>}
+    <p><a class="btn" style="color:var(--sea);border-color:var(--sea)" href="/community/">לקהילה</a></p>
+  </div></section>
+</Base>

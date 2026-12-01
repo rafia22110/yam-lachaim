@@ -1,0 +1,8 @@
+{
+  "cleanUrls": false,
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/תנך-מלא/:path*", "destination": "/", "permanent": true },
+    { "source": "/ארון-ספרים/:path*", "destination": "/", "permanent": true }
+  ]
+}

@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import gallery from '../data/gallery.json';
+import cats from '../data/gallery-cats.json';
+const enc = (p) => '/images/' + p.split('/').map(encodeURIComponent).join('/');
+---
+<Base title="קיר החיים" description="תמונות מחייהם של ההורים — החתונה, הילדים, הטיולים, הנכדים והנינים.">
+  <div class="page-head"><div class="wrap"><div class="kicker">לעילוי נשמתם</div><h1 class="pt">קיר החיים</h1>
+    <p class="sub">רגעים מחייהם. לחצו על תמונה כדי להגדיל.</p></div></div>
+  <div class="life" id="life">
+    {gallery.map(([c, p, w, h]) => <figure title={cats[c]}><img src={enc(p)} width={w} height={h} loading="lazy" alt={cats[c]} /></figure>)}
+  </div>
+  <div class="lb" id="lb"><img alt="" /></div>
+  <script is:inline>
+    var lb=document.getElementById('lb'),li=lb.querySelector('img');
+    document.getElementById('life').addEventListener('click',function(e){var i=e.target.closest('img');if(!i)return;li.src=i.src;lb.classList.add('on')});
+    lb.addEventListener('click',function(){lb.classList.remove('on')});
+    addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
+  </script>
+</Base>

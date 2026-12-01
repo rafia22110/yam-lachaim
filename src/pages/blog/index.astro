@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allPosts, img, dateHe, CATEGORIES } from '../../lib/site.js';
+const cats = CATEGORIES.filter((c) => allPosts.some((p) => p.category === c));
+---
+<Base title="הגות ובלוג" description="פרשת השבוע, חגים והגות מאת רפאל ב'ים לחיים'.">
+  <div class="page-head">
+    <div class="wrap">
+      <div class="kicker">הבלוג</div>
+      <h1 class="pt">הגות, פרשה וסיפורי אליהו</h1>
+      <p class="sub">כאן יתווספו דפי ההגות החדשים. בינתיים — כמה מהכתבות שנבחרו.</p>
+      <div class="filters" id="filters">
+        <a href="#" class="on" data-c="">הכול</a>
+        {cats.map((c) => <a href="#" data-c={c}>{c}</a>)}
+      </div>
+    </div>
+  </div>
+  <section class="s light" style="padding-top:60px">
+    <div class="wrap grid" id="grid">
+      {allPosts.map((p) => (
+        <a class="pcard spot" href={`/${p.slug}/`} data-c={p.category}>
+          <div class="th">{p.cover && <img src={img(p.cover)} alt="" loading="lazy" />}</div>
+          <div class="bd"><small>{p.category}</small><h3>{p.title}</h3><time datetime={String(p.date)}>{dateHe(p.date)}</time></div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <script is:inline>
+    var f=document.getElementById('filters');
+    f.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();
+      f.querySelectorAll('a').forEach(function(x){x.classList.toggle('on',x===a)});
+      document.querySelectorAll('#grid .pcard').forEach(function(c){c.style.display=(!a.dataset.c||c.dataset.c===a.dataset.c)?'':'none'})});
+    document.querySelectorAll('.spot').forEach(function(el){el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();el.style.setProperty('--sx',(e.clientX-r.left)+'px');el.style.setProperty('--sy',(e.clientY-r.top)+'px')})});
+  </script>
+</Base>

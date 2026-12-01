@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import story from '../data/story.json';
+---
+<Base title="על ים לחיים" description="סיפור הקמת 'ים לחיים' — גשר בין כל חלקי החברה הישראלית.">
+  <div class="page-head"><div class="wrap"><div class="kicker">הסיפור</div><h1 class="pt">סיפור הקמת "ים לחיים"</h1></div></div>
+  <section class="s light" style="padding-top:60px"><div class="narrow story">
+    {story.map((t) => <p>{t}</p>)}
+    <p style="margin-top:2em"><a class="btn" style="color:var(--sea);border-color:var(--sea)" href="/wall/">לקיר החיים ←</a></p>
+  </div></section>
+</Base>

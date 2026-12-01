@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="קהילה" description="בית פתוח לכולם, ללא פוליטיקה: כללי הבית והצטרפות לעלון השבועי.">
+  <div class="page-head"><div class="wrap"><div class="kicker">קהילה</div><h1 class="pt">בית פתוח לכולם, ללא פוליטיקה</h1>
+    <p class="sub">כדי לשמור על מקום שמחבר, יש לנו כמה הסכמות פשוטות.</p></div></div>
+  <section class="s light" style="padding-top:60px"><div class="wrap">
+    <div class="house">
+      <div><h4>מכבדים</h4><p>כל אחד ואחת מגיעים כמו שהם, מכל מגזר.</p></div>
+      <div><h4>מקשיבים</h4><p>שואלים לפני שמסיקים, ומתעניינים לפני שמחליטים.</p></div>
+      <div><h4>ללא פוליטיקה</h4><p>לא מדברים על מפלגות, בחירות ועמדות פוליטיות.</p></div>
+      <div><h4>מה שמשותף</h4><p>חוזרים תמיד למה שחולקים: מסורת, ערכים וסיפור משותף.</p></div>
+    </div>
+  </div></section>
+  <section class="s sea join"><div class="wrap">
+    <h2>העלון השבועי</h2>
+    <p class="sub" style="margin:0 auto">פעם בשבוע, לפני שבת: פרשה, סיפור והגות.</p>
+    <form onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;font-size:20px&quot;>תודה! נשמח לראות אתכם.</p>'">
+      <input type="email" required placeholder="כתובת המייל שלכם" aria-label="אימייל"><button type="submit">אני בפנים</button>
+    </form>
+  </div></section>
+</Base>
