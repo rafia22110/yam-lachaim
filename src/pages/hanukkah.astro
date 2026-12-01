@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import edu from '../data/edu.json';
+---
+<Base title="חנוכה" description="חנוכה: על החג, ומצגות ודפי עבודה לכיתה ולמשפחה.">
+  <div class="page-head"><div class="wrap"><div class="kicker">חג · לימוד</div><h1 class="pt">חנוכה</h1>
+    <p class="sub">חג האורים, וגם הזדמנות ללמוד יחד: היסטוריה, גבורה, אור, והרבה משחק.</p></div></div>
+
+  <section class="s light" style="padding-top:60px"><div class="narrow story">
+    <h2 style="font-size:clamp(26px,3.6vw,38px)">על החג</h2>
+    <p>חנוכה נמשך שמונה ימים, מכ"ה בכסלו. מדליקים נרות, מוסיפים נר בכל ערב, ומספרים על חנוכת בית המקדש אחרי מרד החשמונאים.</p>
+    <p>בחג יש שני רבדים שאפשר ללמוד בשבילם: סיפור היסטורי של גבורה, וסיפור של אור שמתגבר על חושך. כל משפחה ובכל כיתה מוצאת בו את הדגש שלה.</p>
+  </div>
+  <div class="wrap" style="margin-top:50px">
+    <h2 style="font-size:clamp(26px,3.6vw,38px)">חומרי לימוד</h2>
+    <div class="sec-grid">
+      {edu.hanukkah.map((h) => (
+        <div class="card spot rv"><h3 style="margin-top:6px">{h.title}</h3><p>{h.text}</p>
+          <div class="files" style="margin-top:16px"><a href={h.url} target="_blank" rel="noopener">{h.label} ↗</a></div></div>
+      ))}
+      <div class="card"><span class="soon">בקרוב</span><h3>פודקאסט ו-PDF</h3><p>תוספות להורדה ולהאזנה יעלו כאן.</p></div>
+    </div>
+    <p style="margin-top:40px"><a class="btn" style="color:var(--sea);border-color:var(--sea)" href="/education/">← לאגף החינוכי</a></p>
+  </div></section>
+</Base>

@@ -1,16 +1,33 @@
 ---
 import Base from '../layouts/Base.astro';
-import { LIBRARY_URL, YOUTUBE_URL } from '../lib/site.js';
+import edu from '../data/edu.json';
+import { LIBRARY_URL } from '../lib/site.js';
 ---
-<Base title="אגף חינוכי" description="תכנים חינוכיים ליהדות ישראלית מחברת — לכל גיל ולכל קהל.">
+<Base title="אגף חינוכי" description="תכנים חינוכיים ליהדות ישראלית מחברת: לימוד אינטראקטיבי, חגים והגות.">
   <div class="page-head"><div class="wrap"><div class="kicker">אגף חינוכי</div><h1 class="pt">ללמוד יחד</h1>
-    <p class="sub">תכנים לכל גיל, בשפה נעימה, בלי פוליטיקה. האגף נבנה בימים אלה ויתמלא בתכנים חדשים.</p></div></div>
+    <p class="sub">חומרי לימוד, מצגות, סרטונים והגות, לכל גיל ובלי פוליטיקה. האגף גדל בהדרגה.</p></div></div>
+
   <section class="s light" style="padding-top:60px"><div class="wrap">
+    <a class="big spot rv" href="/hanukkah/" style="background:var(--sea);color:var(--cream)">
+      <div><span class="soon" style="background:rgba(255,255,255,.18);color:var(--gold2)">חג וגם לימוד</span><h3 style="margin-top:10px">חנוכה</h3><p>מצגות, דפי עבודה והפעלות לכיתה ולמשפחה.</p></div><span class="go">לעמוד חנוכה</span>
+    </a>
+
+    <h2 style="margin-top:70px;font-size:clamp(28px,4vw,40px)">לימוד אינטראקטיבי</h2>
+    <a class="card spot rv" href={edu.tusba.url} target="_blank" rel="noopener" style="margin-top:20px"><h3>{edu.tusba.title}</h3><p>{edu.tusba.text}</p><span class="more">לאפליקציה ↗</span></a>
+
+    <h2 style="margin-top:70px;font-size:clamp(28px,4vw,40px)">הגות ומחשבה</h2>
     <div class="sec-grid">
-      <div class="card spot"><span class="soon">בקרוב</span><h3>לילדים</h3><p>סיפורים, חידות ופעילויות לחגים ולשבת.</p></div>
-      <div class="card spot"><span class="soon">בקרוב</span><h3>לנוער</h3><p>שאלות גדולות, תשובות פתוחות ומפגש עם המסורת.</p></div>
-      <div class="card spot"><span class="soon">בקרוב</span><h3>למשפחות</h3><p>מדריכים לשולחן שבת ולחגים, לקרוא ולעשות יחד.</p></div>
-      <div class="card spot"><span class="soon">בקרוב</span><h3>למבוגרים</h3><p>הגות, פרשה והעמקה בקצב שלכם.</p></div>
+      {edu.thought.map((t) => (
+        <div class="card spot rv"><h3 style="margin-top:6px">{t.title}</h3><p>{t.text}</p>
+          <div class="files" style="margin-top:16px">{t.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}</div></div>
+      ))}
+    </div>
+
+    <h2 style="margin-top:70px;font-size:clamp(28px,4vw,40px)">עוד בדרך</h2>
+    <div class="sec-grid">
+      <div class="card"><span class="soon">בקרוב</span><h3>לילדים</h3><p>סיפורים, חידות ופעילויות לחגים ולשבת.</p></div>
+      <div class="card"><span class="soon">בקרוב</span><h3>לנוער</h3><p>שאלות גדולות ותשובות פתוחות.</p></div>
+      <div class="card"><span class="soon">בקרוב</span><h3>למשפחות</h3><p>מדריכים לשולחן שבת ולחגים.</p></div>
     </div>
     <div class="big-links">
       <a class="big" href="/blog/" style="background:var(--ink);color:var(--cream)"><div><h3>פרשת השבוע והגות</h3><p>הכתבות שכבר כאן.</p></div><span class="go">לבלוג</span></a>

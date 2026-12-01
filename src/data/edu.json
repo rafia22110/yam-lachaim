@@ -1,0 +1,12 @@
+{
+  "tusba": {"title": "תושב\"ע אינטראקטיבית", "text": "פלטפורמה שהופכת לימוד טקסטים מסורתיים לחוויה חיה, עם אינטראקציה ומשחוק. מיועדת במיוחד לתלמידים שצריכים עניין חזותי ותנועתי.", "url": "https://tusba-65636555-d7738.web.app/"},
+  "hanukkah": [
+    {"title": "מצגת חנוכה משעשעת לכיתה ולמשפחה", "text": "15 שקופיות עם הומור והפעלות: היסטוריה, משמעות החג, גבורה ואור, לתלמידים ולהורים.", "url": "https://docs.google.com/presentation/d/1p4M48aS_CJ9aK5LAFxavwLzHnpvjnnNjQiCsBobyRcs/edit?usp=drivesdk", "label": "למצגת"},
+    {"title": "יצירת ביטביט: מערך חנוכה מלא", "text": "חבילה לחנוכה תשפ\"ז: מצגת, דפי עבודה וחומרי הפעלה.", "url": "https://docs.google.com/spreadsheets/d/1fVyTXE-DYRKMtZ5FB4pp6KIddIFfvZcYpA6luksNgII/edit?usp=drivesdk", "label": "לחבילה"}
+  ],
+  "thought": [
+    {"title": "הרמב\"ם מול ליבוביץ'", "text": "עימות הגותי בין שני ענקים: שכל, אמונה, מדע ובעיית הגוף והנפש.", "links": [{"label": "למצגת", "url": "https://docs.google.com/presentation/d/1tkvh2WFpLEK7CThUQVVqDVjQlrIDmaDKHLVWTEsgrTA/edit?usp=drivesdk"}, {"label": "לסרטון", "url": "https://drive.google.com/file/d/1F_Cx_J93rWwWR79SKscN3lDsaO4WCdDU/view?usp=drivesdk"}]},
+    {"title": "סוד ההישרדות היהודית", "text": "חוסן תרבותי, זיכרון היסטורי ואדריכלות הזמן במסורת היהודית.", "links": [{"label": "למצגת", "url": "https://docs.google.com/presentation/d/1huCKIqURXkvDnbZvQ4aWAyOlKukSQq268NFW1jzM1hA/edit?usp=drivesdk"}]},
+    {"title": "שישה ימי בראשית וארבעה מיליארד שנים", "text": "סרטון שמחבר בין סיפור הבריאה המקראי לציר הזמן הקוסמולוגי המודרני.", "links": [{"label": "לסרטון", "url": "https://drive.google.com/file/d/1E1FJsY7sBVOKgIhzwNDq9fDQinQJl5Dp/view?usp=drivesdk"}]}
+  ]
+}
