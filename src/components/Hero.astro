@@ -6,5 +6,4 @@ import markup from './HeroMarkup.html?raw';
 ---
 <Fragment set:html={markup} />
 <script is:inline set:html={`window.__GALLERY=${JSON.stringify(gallery)};window.__CATS=${JSON.stringify(cats)};`}></script>
-<script is:inline src="/js/three.min.js"></script>
 <script is:inline src="/js/hero.js"></script>
