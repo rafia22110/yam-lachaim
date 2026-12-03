@@ -35,6 +35,5 @@ export const dateHe = (d) =>
   new Date(d).toLocaleDateString('he-IL', { year: 'numeric', month: 'long', day: 'numeric' });
 
 // ---- קישורים חיצוניים (לעדכון) ----
-export const LIBRARY_URL = 'https://tusbaai.com/';           // ארון הספרים באתר הישן
 export const YOUTUBE_URL = 'https://www.youtube.com/channel/UCKDdh8Zk9E0lRGGZSdz3PzA'; // ערוץ היוטיוב
 export const CONTACT_EMAIL = 'alveareaiw@gmail.com';         // יצירת קשר

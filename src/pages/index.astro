@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import { allPosts, img, LIBRARY_URL, YOUTUBE_URL } from '../lib/site.js';
+import { allPosts, img, YOUTUBE_URL } from '../lib/site.js';
 const latest = allPosts.slice(0, 4);
 import gallery from '../data/gallery.json';
 const enc = (p) => '/images/' + p.split('/').map(encodeURIComponent).join('/');
@@ -58,10 +58,9 @@ const strip = gallery.filter((_, i) => i % 11 === 0).slice(0, 12);
   <section class="s light" id="more">
     <div class="wrap">
       <div class="kicker rv" style="color:var(--sea)">ועוד</div>
-      <h2 class="rv">ארון הספרים והסרטונים</h2>
-      <p class="sub rv" style="color:var(--ink)">תנ"ך, משנה, תלמוד, רמב"ם וסרטוני היסטוריה — נשארים במקום אחד, במרחק לחיצה.</p>
+      <h2 class="rv">הסרטונים</h2>
+      <p class="sub rv" style="color:var(--ink)">שיעורים, סיפורים וסרטוני היסטוריה, בערוץ היוטיוב של ים לחיים.</p>
       <div class="big-links">
-        <a class="big spot rv" href={LIBRARY_URL} target="_blank" rel="noopener" style="background:var(--sea);color:var(--cream)"><div><h3>ארון הספרים</h3><p>כל הטקסטים הקלאסיים, מסודרים ומקושרים.</p></div><span class="go">לארון הספרים ↗</span></a>
         <a class="big spot rv" href={YOUTUBE_URL} target="_blank" rel="noopener" style="background:var(--ink);color:var(--cream)"><div><h3>ערוץ היוטיוב</h3><p>שיעורים, סיפורים וסרטוני היסטוריה.</p></div><span class="go">ליוטיוב ↗</span></a>
       </div>
     </div>

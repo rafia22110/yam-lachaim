@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import edu from '../data/edu.json';
-import { LIBRARY_URL } from '../lib/site.js';
 ---
 <Base title="אגף חינוכי" description="תכנים חינוכיים ליהדות ישראלית מחברת: לימוד אינטראקטיבי, חגים והגות.">
   <div class="page-head"><div class="wrap"><div class="kicker">אגף חינוכי</div><h1 class="pt">ללמוד יחד</h1>
@@ -31,7 +30,6 @@ import { LIBRARY_URL } from '../lib/site.js';
     </div>
     <div class="big-links">
       <a class="big" href="/blog/" style="background:var(--ink);color:var(--cream)"><div><h3>פרשת השבוע והגות</h3><p>הכתבות שכבר כאן.</p></div><span class="go">לבלוג</span></a>
-      <a class="big" href={LIBRARY_URL} target="_blank" rel="noopener" style="background:var(--sea);color:var(--cream)"><div><h3>ארון הספרים</h3><p>התנ"ך והספרות הקלאסית.</p></div><span class="go">לארון ↗</span></a>
     </div>
   </div></section>
 </Base>

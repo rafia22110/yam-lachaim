@@ -10,12 +10,6 @@
       "text": "15 שקופיות עם הומור והפעלות: היסטוריה, משמעות החג, גבורה ואור, לתלמידים ולהורים.",
       "url": "/downloads/hanukkah-mystery.pdf",
       "label": "פתיחה / הורדה (PDF)"
-    },
-    {
-      "title": "יצירת ביטביט: מערך חנוכה מלא",
-      "text": "חבילה לחנוכה תשפ\"ז: מצגת, דפי עבודה וחומרי הפעלה.",
-      "url": "https://docs.google.com/spreadsheets/d/1fVyTXE-DYRKMtZ5FB4pp6KIddIFfvZcYpA6luksNgII/edit?usp=drivesdk",
-      "label": "לחבילה"
     }
   ],
   "thought": [
@@ -44,26 +38,6 @@
         {
           "label": "למצגת (PDF)",
           "url": "/downloads/biological-sukkah.pdf"
-        }
-      ]
-    },
-    {
-      "title": "סוד ההישרדות היהודית",
-      "text": "חוסן תרבותי, זיכרון היסטורי ואדריכלות הזמן במסורת היהודית.",
-      "links": [
-        {
-          "label": "למצגת",
-          "url": "https://docs.google.com/presentation/d/1huCKIqURXkvDnbZvQ4aWAyOlKukSQq268NFW1jzM1hA/edit?usp=drivesdk"
-        }
-      ]
-    },
-    {
-      "title": "שישה ימי בראשית וארבעה מיליארד שנים",
-      "text": "סרטון שמחבר בין סיפור הבריאה המקראי לציר הזמן הקוסמולוגי המודרני.",
-      "links": [
-        {
-          "label": "לסרטון",
-          "url": "https://drive.google.com/file/d/1E1FJsY7sBVOKgIhzwNDq9fDQinQJl5Dp/view?usp=drivesdk"
         }
       ]
     }
