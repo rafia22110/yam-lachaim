@@ -12,9 +12,14 @@ import edu from '../data/edu.json';
     <p>בחג יש שני רבדים שאפשר ללמוד בשבילם: סיפור היסטורי של גבורה, וסיפור של אור שמתגבר על חושך. כל משפחה ובכל כיתה מוצאת בו את הדגש שלה.</p>
   </div>
   <div class="wrap" style="margin-top:50px">
-    <h2 style="font-size:clamp(26px,3.6vw,38px)">חומרי לימוד</h2>
+    <h2 style="font-size:clamp(26px,3.6vw,38px)">המצגת: חנוכה</h2>
+    <div class="card" style="padding:0;overflow:hidden;margin:18px 0 44px">
+      <a href="/downloads/hanukkah-mystery.pdf" target="_blank" rel="noopener"><img src="/images/posts/hanukkah-mystery.webp" alt="שער מצגת חנוכה" style="width:100%;display:block" loading="lazy"></a>
+      <div style="padding:20px"><p>15 שקופיות לכיתה ולמשפחה. ניתן לפתוח בלשונית חדשה או להוריד.</p>
+      <div class="files"><a href="/downloads/hanukkah-mystery.pdf" target="_blank" rel="noopener">לפתיחה ↗</a> <a href="/downloads/hanukkah-mystery.pdf" download>להורדה</a></div></div></div>
+    <h2 style="font-size:clamp(26px,3.6vw,38px)">עוד חומרי לימוד</h2>
     <div class="sec-grid">
-      {edu.hanukkah.map((h) => (
+      {edu.hanukkah.slice(1).map((h) => (
         <div class="card spot rv"><h3 style="margin-top:6px">{h.title}</h3><p>{h.text}</p>
           <div class="files" style="margin-top:16px"><a href={h.url} target="_blank" rel="noopener">{h.label} ↗</a></div></div>
       ))}

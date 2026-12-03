@@ -30,7 +30,7 @@ const posts = Object.values(import.meta.glob('/src/content/blog/*.md', { eager: 
 export const allPosts = posts
   .map((m) => ({ ...m.frontmatter, Content: m.Content }))
   .sort((a, b) => String(b.date).localeCompare(String(a.date)));
-export const CATEGORIES = ['פרשת השבוע', 'חגים ומועדים', 'הגות ומאמרים', 'כללי'];
+export const CATEGORIES = ['פרשת השבוע', 'חגים ומועדים', 'הגות ומאמרים', 'דעה', 'כללי'];
 export const dateHe = (d) =>
   new Date(d).toLocaleDateString('he-IL', { year: 'numeric', month: 'long', day: 'numeric' });
 
