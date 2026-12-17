@@ -5,5 +5,5 @@ export default defineConfig({
   site: 'https://tusbaai.com',
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/admin/') })],
 });

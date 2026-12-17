@@ -1,0 +1,233 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="ניהול תוכן" description="עמוד פנימי להוספת תכנים לאתר.">
+  <meta slot="head" name="robots" content="noindex,nofollow">
+  <div class="page-head"><div class="wrap"><div class="kicker">פנימי</div><h1 class="pt">הוספת תוכן חדש</h1>
+    <p class="sub">מדביקים טקסט, בוחרים סוג, לוחצים פרסום. העיצוב נוצר אוטומטית.</p></div></div>
+
+  <section class="s light" style="padding-top:50px"><div class="narrow adm">
+
+    <div id="login" class="box">
+      <label for="pw">סיסמת ניהול</label>
+      <input id="pw" type="password" autocomplete="current-password">
+      <label class="chk"><input id="remember" type="checkbox" checked> זכור אותי במחשב הזה</label>
+    </div>
+
+    <form id="f" class="box" autocomplete="off">
+      <div class="types" role="radiogroup" aria-label="סוג תוכן">
+        <label><input type="radio" name="type" value="post" checked><span>פוסט / מאמר</span></label>
+        <label><input type="radio" name="type" value="thought"><span>דף הגות</span></label>
+        <label><input type="radio" name="type" value="education"><span>תוכן חינוכי</span></label>
+        <label><input type="radio" name="type" value="video"><span>סרטון יוטיוב</span></label>
+      </div>
+
+      <label for="title">כותרת</label>
+      <input id="title" required maxlength="200">
+
+      <div class="row">
+        <div data-show="post">
+          <label for="cat">קטגוריה</label>
+          <select id="cat">
+            <option>פרשת השבוע</option><option>חגים ומועדים</option><option>דעה</option><option>כללי</option>
+          </select>
+        </div>
+        <div>
+          <label for="date">תאריך</label>
+          <input id="date" type="date">
+        </div>
+      </div>
+
+      <div data-show="video">
+        <label for="yt">קישור לסרטון ביוטיוב</label>
+        <input id="yt" dir="ltr" placeholder="https://www.youtube.com/watch?v=...">
+      </div>
+
+      <label for="body"><span id="bodyLabel">הטקסט (מדביקים כמו שהוא)</span></label>
+      <textarea id="body" rows="14"></textarea>
+      <div class="opts">
+        <label class="chk"><input id="autoH" type="checkbox" checked> שורה קצרה בלי נקודה = כותרת משנה</label>
+        <label class="chk"><input id="keepNl" type="checkbox"> שמור ירידות שורה (שירה, פסוקים)</label>
+      </div>
+
+      <div data-show="education,post,thought">
+        <label for="pdf">קישור לקובץ להורדה, PDF או מצגת (לא חובה)</label>
+        <input id="pdf" dir="ltr" placeholder="https://...">
+      </div>
+
+      <label for="img">תמונה ראשית (לא חובה)</label>
+      <input id="img" type="file" accept="image/*">
+
+      <div class="actions">
+        <button type="button" id="pv" class="btn">תצוגה מקדימה</button>
+        <button type="submit" id="go" class="btn solid">פרסום באתר</button>
+      </div>
+      <div id="st" role="status" aria-live="polite"></div>
+    </form>
+
+    <div id="preview" class="box prose" hidden></div>
+  </div></section>
+
+  <style>
+    .adm{padding-bottom:60px}
+    .box{background:#fff;color:var(--ink);border-radius:18px;padding:28px;box-shadow:0 10px 40px rgba(60,40,25,.08);margin-bottom:22px}
+    .adm label{display:block;font-weight:500;margin:16px 0 6px}
+    .adm label:first-child{margin-top:0}
+    .adm input:not([type=radio]):not([type=checkbox]),.adm select,.adm textarea{width:100%;font:inherit;padding:12px 14px;border:1px solid #d9cdbb;border-radius:12px;background:#fffdf9;color:var(--ink)}
+    .adm textarea{line-height:1.8;resize:vertical}
+    .adm input:focus,.adm select:focus,.adm textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .row>div:only-child{grid-column:1/-1}
+    .types{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+    .types label{margin:0;cursor:pointer}
+    .types input{position:absolute;opacity:0}
+    .types span{display:inline-block;padding:10px 20px;border-radius:999px;border:1px solid var(--sea);color:var(--sea);font-weight:500}
+    .types input:checked+span{background:var(--sea);color:#fff}
+    .types input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+    .opts{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:8px}
+    .adm label.chk{display:flex;align-items:center;gap:8px;font-weight:400;margin:6px 0;font-size:15px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+    .actions .btn{cursor:pointer;font:inherit;font-weight:500}
+    .actions .btn:not(.solid){color:var(--sea);border-color:var(--sea);background:none}
+    .actions .btn:disabled{opacity:.5;cursor:wait}
+    #st{margin-top:16px;font-weight:500}
+    #st.err{color:#a3281f}
+    #st.ok{color:var(--sea)}
+    [hidden]{display:none!important}
+    @media(max-width:600px){.row{grid-template-columns:1fr}}
+  </style>
+
+  <script is:inline>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var form = $('f'), st = $('st'), pw = $('pw');
+    var KEY = 'yl_admin_pw';
+    function store(op, v) { try { return op === 'get' ? localStorage.getItem(KEY) : op === 'set' ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (e) { return null; } }
+    pw.value = store('get') || '';
+    var today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jerusalem' });
+    $('date').value = today;
+
+    // --- התאמת השדות לסוג ---
+    function curType() { return form.querySelector('input[name=type]:checked').value; }
+    function sync() {
+      var t = curType();
+      form.querySelectorAll('[data-show]').forEach(function (el) {
+        el.hidden = el.dataset.show.split(',').indexOf(t) < 0;
+      });
+      $('bodyLabel').textContent = t === 'video' ? 'תיאור קצר לסרטון (לא חובה)' : 'הטקסט (מדביקים כמו שהוא)';
+      $('keepNl').checked = t === 'thought';
+    }
+    form.addEventListener('change', function (e) { if (e.target.name === 'type') sync(); });
+    sync();
+
+    // --- יוטיוב ---
+    function ytId(s) {
+      s = (s || '').trim();
+      var m = s.match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
+      if (m) return m[1];
+      return /^[\w-]{11}$/.test(s) ? s : '';
+    }
+
+    // --- טקסט מודבק -> Markdown ---
+    function toMd(raw, title) {
+      var t = raw.replace(/\r\n?/g, '\n').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+      if (!t) return '';
+      var autoH = $('autoH').checked, keep = $('keepNl').checked;
+      return t.split(/\n{2,}/).map(function (blk, i) {
+        var lines = blk.split('\n');
+        var one = lines.length === 1 ? lines[0].trim() : '';
+        if (one && i === 0 && title && one === title.trim()) return null; // כותרת כפולה
+        if (autoH && one && one.length <= 60 && !/[.,;:!?"'״׳)]$/.test(one) && !/^([#>*-]|\d+[.)])\s/.test(one) && !/^https?:/.test(one)) return '## ' + one;
+        if (lines.every(function (l) { return /^\s*([-*•]|\d+[.)])\s+/.test(l); })) {
+          return lines.map(function (l) { return l.replace(/^\s*(?:[-*•])\s+/, '- ').replace(/^\s*(\d+)[.)]\s+/, '$1. '); }).join('\n');
+        }
+        return keep ? lines.join('  \n') : lines.join('\n');
+      }).filter(function (x) { return x !== null; }).join('\n\n');
+    }
+
+    // --- תצוגה מקדימה ---
+    function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function inline(s) {
+      return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2">$1</a>');
+    }
+    function mdHtml(md) {
+      return md.split(/\n{2,}/).map(function (b) {
+        if (/^## /.test(b)) return '<h2>' + inline(b.slice(3)) + '</h2>';
+        if (/^- /.test(b)) return '<ul>' + b.split('\n').map(function (l) { return '<li>' + inline(l.replace(/^- /, '')) + '</li>'; }).join('') + '</ul>';
+        if (/^\d+\. /.test(b)) return '<ol>' + b.split('\n').map(function (l) { return '<li>' + inline(l.replace(/^\d+\. /, '')) + '</li>'; }).join('') + '</ol>';
+        if (/^> /.test(b)) return '<blockquote>' + inline(b.replace(/^> ?/gm, '')) + '</blockquote>';
+        return '<p>' + inline(b).replace(/  \n/g, '<br>').replace(/\n/g, ' ') + '</p>';
+      }).join('');
+    }
+    $('pv').addEventListener('click', function () {
+      var p = $('preview'), title = $('title').value.trim();
+      var id = ytId($('yt').value);
+      p.innerHTML = '<h1 style="font-family:var(--serif);margin-bottom:.5em">' + esc(title || 'ללא כותרת') + '</h1>' +
+        (curType() === 'video' && id ? '<iframe class="yt" src="https://www.youtube-nocookie.com/embed/' + id + '" title="" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-bottom:1em"></iframe>' : '') +
+        mdHtml(toMd($('body').value, title));
+      p.hidden = false;
+      p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // --- תמונה: הקטנה ל-webp בדפדפן ---
+    function readImage(file) {
+      return new Promise(function (resolve, reject) {
+        if (!file) return resolve(null);
+        var url = URL.createObjectURL(file), im = new Image();
+        im.onload = function () {
+          var max = 1600, r = Math.min(1, max / Math.max(im.width, im.height));
+          var c = document.createElement('canvas');
+          c.width = Math.round(im.width * r); c.height = Math.round(im.height * r);
+          c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(url);
+          var data = c.toDataURL('image/webp', 0.85);
+          var webp = data.indexOf('data:image/webp') === 0;
+          if (!webp) data = c.toDataURL('image/jpeg', 0.88);
+          resolve({ ext: webp ? 'webp' : 'jpg', data: data.split(',')[1] });
+        };
+        im.onerror = function () { reject(new Error('לא הצלחתי לקרוא את התמונה')); };
+        im.src = url;
+      });
+    }
+
+    function say(msg, cls) { st.className = cls || ''; st.textContent = msg; }
+
+    // --- פרסום ---
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var t = curType(), title = $('title').value.trim();
+      if (!pw.value) { say('חסרה סיסמה', 'err'); pw.focus(); return; }
+      var id = ytId($('yt').value);
+      if (t === 'video' && !id) { say('הקישור ליוטיוב לא תקין', 'err'); $('yt').focus(); return; }
+      var md = toMd($('body').value, title);
+      if (t !== 'video' && !md) { say('חסר טקסט', 'err'); $('body').focus(); return; }
+      var btn = $('go'); btn.disabled = true; say('מפרסם…');
+      try {
+        var image = await readImage($('img').files[0]);
+        var r = await fetch('/api/publish', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + pw.value },
+          body: JSON.stringify({ type: t, title: title, category: $('cat').value, date: $('date').value, body: md, youtube: id, pdf: $('pdf').value.trim(), image: image })
+        });
+        var j = await r.json().catch(function () { return {}; });
+        if (!r.ok) throw new Error(j.error || ('שגיאה ' + r.status));
+        if ($('remember').checked) store('set', pw.value); else store('del');
+        say('נשמר. האתר נבנה מחדש, זה לוקח בערך דקה…', 'ok');
+        form.reset(); $('date').value = today; sync(); $('preview').hidden = true;
+        var tries = 0, iv = setInterval(async function () {
+          tries++;
+          try {
+            var x = await fetch(j.url, { cache: 'no-store' });
+            if (x.ok) { clearInterval(iv); st.className = 'ok'; st.innerHTML = 'פורסם! <a href="' + j.url + '" style="text-decoration:underline">לצפייה בדף</a>'; }
+          } catch (_) {}
+          if (tries > 36) { clearInterval(iv); say('נשמר, אבל הפרסום מתעכב. נסה לרענן בעוד כמה דקות.', 'ok'); }
+        }, 5000);
+      } catch (err) {
+        say(err.message, 'err');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  })();
+  </script>
+</Base>
