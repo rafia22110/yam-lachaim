@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import edu from '../data/edu.json';
+import { eduPosts, eduVideos, img, dateHe } from '../lib/site.js';
+const newItems = [...eduPosts.map((p) => ({ ...p, t: 'posts' })), ...eduVideos.map((p) => ({ ...p, t: 'videos' }))]
+  .sort((a, b) => String(b.date).localeCompare(String(a.date)));
 ---
 <Base title="אגף חינוכי" description="תכנים חינוכיים ליהדות ישראלית מחברת: לימוד אינטראקטיבי, חגים והגות.">
   <div class="page-head"><div class="wrap"><div class="kicker">אגף חינוכי</div><h1 class="pt">ללמוד יחד</h1>
@@ -21,6 +24,34 @@ import edu from '../data/edu.json';
           <div class="files" style="margin-top:16px">{t.links.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>)}</div></div>
       ))}
     </div>
+
+    {newItems.length > 0 && <>
+      <h2 style="margin-top:70px;font-size:clamp(28px,4vw,40px)">תכנים וסרטונים חדשים</h2>
+      <div class="edu-tabs" id="eduTabs">
+        <a href="#" class="on" data-t="">הכול</a>
+        {eduPosts.length > 0 && <a href="#" data-t="posts">תכנים</a>}
+        {eduVideos.length > 0 && <a href="#" data-t="videos">סרטונים</a>}
+      </div>
+      <div class="grid" id="eduGrid" style="margin-top:24px">
+        {newItems.map((p) => (
+          <a class="pcard spot" href={`/${p.slug}/`} data-t={p.t}>
+            <div class="th">{p.cover && <img src={img(p.cover)} alt="" loading="lazy" />}</div>
+            <div class="bd"><small>{p.t === 'videos' ? 'סרטון' : 'תוכן חינוכי'}</small><h3>{p.title}</h3><time datetime={String(p.date)}>{dateHe(p.date)}</time></div>
+          </a>
+        ))}
+      </div>
+      <script is:inline>
+        var et=document.getElementById('eduTabs');
+        et&&et.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();
+          et.querySelectorAll('a').forEach(function(x){x.classList.toggle('on',x===a)});
+          document.querySelectorAll('#eduGrid .pcard').forEach(function(c){c.style.display=(!a.dataset.t||c.dataset.t===a.dataset.t)?'':'none'})});
+      </script>
+      <style>
+        .edu-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+        .edu-tabs a{padding:7px 18px;border-radius:999px;border:1px solid var(--sea);font-size:14px;color:var(--sea)}
+        .edu-tabs a:hover,.edu-tabs a.on{background:var(--sea);color:#fff}
+      </style>
+    </>}
 
     <h2 style="margin-top:70px;font-size:clamp(28px,4vw,40px)">עוד בדרך</h2>
     <div class="sec-grid">

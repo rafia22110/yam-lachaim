@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { allPosts, img, dateHe, CATEGORIES } from '../../lib/site.js';
+import { blogPosts as allPosts, img, dateHe, CATEGORIES } from '../../lib/site.js';
 const cats = CATEGORIES.filter((c) => allPosts.some((p) => p.category === c));
 ---
 <Base title="הגות ובלוג" description="פרשת השבוע, חגים והגות מאת רפאל ב'ים לחיים'.">

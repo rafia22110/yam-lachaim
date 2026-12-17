@@ -10,7 +10,7 @@ const { Content } = p;
 <Base title={p.title} description={`${p.category} — ${p.title}`} og={p.cover ? img(p.cover) : undefined}>
   <article class="article">
     <div class="narrow">
-      <div class="meta"><a href="/blog/">הבלוג</a> · {p.category} · {dateHe(p.date)}</div>
+      <div class="meta"><a href={p.section === 'blog' || !p.section ? '/blog/' : '/education/'}>{p.section === 'blog' || !p.section ? 'הבלוג' : 'אגף חינוכי'}</a> · {p.category} · {dateHe(p.date)}</div>
       <h1>{p.title}</h1>
       {p.youtube?.map((id) => <iframe class="yt" src={`https://www.youtube-nocookie.com/embed/${id}`} title={p.title} loading="lazy" allowfullscreen></iframe>)}
       <div class="prose"><Content /></div>

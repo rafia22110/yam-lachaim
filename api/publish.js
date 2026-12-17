@@ -8,11 +8,11 @@ const REPO = process.env.GITHUB_REPO || 'rafia22110/yam-lachaim';
 const BRANCH = process.env.GITHUB_BRANCH || 'main';
 const GH = 'https://api.github.com';
 
-const CATEGORY_BY_TYPE = {
-  thought: ['הגות ומאמרים'],
-  video: ['סרטונים'],
-  education: ['תוכן חינוכי'],
-  post: ['פרשת השבוע', 'חגים ומועדים', 'דעה', 'כללי'],
+// היכן התוכן מוצג באתר: בלוג / אגף חינוכי (תכנים) / אגף חינוכי (סרטונים)
+const CATEGORY_BY_SECTION = {
+  blog: ['פרשת השבוע', 'חגים ומועדים', 'הגות ומאמרים', 'דעה', 'כללי'],
+  edu: ['תוכן חינוכי'],
+  'edu-videos': ['סרטון חינוכי'],
 };
 const RESERVED = new Set(['about', 'admin', 'api', 'blog', 'community', 'contact', 'education', 'hanukkah', 'wall', '404']);
 
@@ -75,21 +75,21 @@ export default async function handler(req, res) {
 
   try {
     const b = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {};
-    const type = b.type;
-    if (!CATEGORY_BY_TYPE[type]) return res.status(400).json({ error: 'סוג תוכן לא מוכר' });
+    const section = b.section;
+    if (!CATEGORY_BY_SECTION[section]) return res.status(400).json({ error: 'מקום תצוגה לא מוכר' });
 
     const title = String(b.title || '').trim();
     if (title.length < 2 || title.length > 200) return res.status(400).json({ error: 'כותרת חסרה או ארוכה מדי' });
 
-    const category = CATEGORY_BY_TYPE[type].includes(b.category) ? b.category : CATEGORY_BY_TYPE[type][0];
+    const category = CATEGORY_BY_SECTION[section].includes(b.category) ? b.category : CATEGORY_BY_SECTION[section][0];
 
     const body = String(b.body || '').trim();
     if (body.length > 300000) return res.status(400).json({ error: 'הטקסט ארוך מדי' });
 
     const yt = String(b.youtube || '').trim();
     if (yt && !/^[\w-]{11}$/.test(yt)) return res.status(400).json({ error: 'מזהה יוטיוב לא תקין' });
-    if (type === 'video' && !yt) return res.status(400).json({ error: 'בסרטון חייבים קישור יוטיוב' });
-    if (type !== 'video' && !body) return res.status(400).json({ error: 'חסר טקסט' });
+    if (section === 'edu-videos' && !yt) return res.status(400).json({ error: 'בסרטון חייבים קישור יוטיוב' });
+    if (!body && !yt) return res.status(400).json({ error: 'חסר טקסט' });
 
     const date = /^\d{4}-\d{2}-\d{2}$/.test(b.date || '')
       ? b.date
@@ -116,12 +116,16 @@ export default async function handler(req, res) {
       cover = `/${rel}`;
     }
 
+    // בלי תמונה ראשית: תמונה ממוזערת של הסרטון (כדי שהכרטיס ברשימות לא יהיה ריק)
+    if (!cover && yt) cover = `https://i.ytimg.com/vi/${yt}/hqdefault.jpg`;
+
     const fm = [
       '---',
       `title: ${q(title)}`,
       `date: ${q(date)}`,
       `slug: ${q(slug)}`,
       `category: ${q(category)}`,
+      `section: ${q(section)}`,
       `cover: ${q(cover)}`,
       'pages: []',
       `youtube: [${yt ? q(yt) : ''}]`,
